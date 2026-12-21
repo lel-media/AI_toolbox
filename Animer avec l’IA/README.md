@@ -179,7 +179,7 @@ Et voici celui de Claude Code, avec les mêmes messages :
 
 ![Six images du film réalisé par Claude Code](images/08-film-claude.jpg)
 
-Les deux durent 30 secondes, avec la voix gratuite : [le film de Codex](exemple/film-codex.mp4), corrigé à l’étape suivante, et [celui de Claude Code](exemple/film-claude.mp4), corrigé au contrôle final.
+Les deux durent 30 secondes, avec la voix gratuite. Pour les regarder, téléchargez [le film de Codex](https://github.com/lel-media/AI_toolbox/raw/main/Animer%20avec%20l%E2%80%99IA/exemple/film-codex.mp4) (3 Mo), corrigé à l’étape suivante, et [celui de Claude Code](https://github.com/lel-media/AI_toolbox/raw/main/Animer%20avec%20l%E2%80%99IA/exemple/film-claude.mp4) (3,5 Mo), corrigé au contrôle final.
 
 Avant de répondre, Codex avait agrandi les dates, éclairci des titres trop sombres à leur arrivée et retiré un « 0 » qui s’affichait avant un compteur. Son contrôle a aussi repéré une image figée pendant presque une seconde ; il a refabriqué le film sans attendre qu’on le lui demande.
 
