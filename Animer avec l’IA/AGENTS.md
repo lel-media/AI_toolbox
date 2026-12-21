@@ -13,10 +13,34 @@ Ce dossier accompagne le tutoriel n° 4 des Électrons Libres. La personne qui v
 
 ## Préparer l’ordinateur
 
-1. Vérifiez `node --version` (22.19 ou plus récent), `npm --version`, `ffmpeg -version` et `ffprobe -version`. FFmpeg doit proposer l’encodeur `libx264` et le filtre `gradients`. S’il manque un outil, proposez l’installation officielle pour le système de la personne et attendez son accord.
+1. Vérifiez `node --version` (22.19 ou plus récent), `npm --version`, `ffmpeg -version` et `ffprobe -version`. FFmpeg doit proposer l’encodeur `libx264` et le filtre `gradients`. S’il manque un outil, suivez « S’il manque un outil » ci-dessous.
 2. À la racine de ce dossier : `npm ci --ignore-scripts`, puis `npm run demo`. Le script `preparer.mjs` fabrique les images, les trois clips muets et 90 secondes de silence. Il n’appelle aucun service extérieur et n’écrase pas les médias déjà présents.
 3. `npx hyperframes browser ensure` trouve ou télécharge le navigateur qui dessine les images.
-4. `npx hyperframes skills update` installe les compétences HyperFrames dans le dossier de l’utilisateur. Lisez ensuite `~/.agents/skills/hyperframes/SKILL.md`, puis `hyperframes-cli` et `media-use` au moment d’en avoir besoin. Elles donnent les règles du format ; ne travaillez pas de mémoire.
+4. `npx hyperframes skills update` installe les compétences HyperFrames dans le dossier de l’utilisateur. Si HyperFrames refuse parce que ce dossier est modifiable par d’autres comptes, expliquez-le et demandez l’accord avant de changer ses droits. Si des compétences du même nom existent déjà, dites-le avant de les remplacer. Lisez ensuite `~/.agents/skills/hyperframes/SKILL.md`, puis `hyperframes-cli` et `media-use` au moment d’en avoir besoin. Elles donnent les règles du format ; ne travaillez pas de mémoire.
+
+### S’il manque un outil
+
+Installez-le dans `outils/`, à la racine de ce dossier : ni mot de passe, ni droits d’administrateur, et il suffira de supprimer le dossier pour tout enlever. Prenez la version qui correspond au système et au processeur.
+
+| Outil | Mac | Windows | Linux |
+| --- | --- | --- | --- |
+| Node.js 24 | archive `darwin` de <https://nodejs.org/dist/latest-v24.x/> | archive `win-x64.zip`, même page | archive `linux`, même page |
+| FFmpeg et FFprobe | <https://ffmpeg.martin-riedl.de/> (deux fichiers) | <https://www.gyan.dev/ffmpeg/builds/>, version `release-essentials` | <https://github.com/BtbN/FFmpeg-Builds/releases>, version `gpl` |
+
+Comparez l’empreinte de l’archive de Node.js avec `SHASUMS256.txt`, sur la même page. Mettez ensuite les deux dossiers en tête du `PATH` de **chaque** commande, car il n’est pas conservé d’une commande à l’autre. Sur Mac ou Linux : `PATH="$PWD/outils/node/bin:$PWD/outils/ffmpeg:$PATH" npm run check`.
+
+### La voix gratuite et la transcription
+
+Elles demandent Python 3.10 ou plus récent. [uv](https://github.com/astral-sh/uv/releases/latest) l’installe à part, sans toucher à celui de l’ordinateur. Rangez-le dans `outils/uv/`, puis :
+
+```bash
+outils/uv/uv venv --python 3.12 --managed-python outils/voix
+outils/uv/uv pip install --python outils/voix kokoro-onnx soundfile faster-whisper
+HYPERFRAMES_PYTHON="$PWD/outils/voix/bin/python" npx hyperframes tts --text-file phrase.txt --voice ff_siwis --lang fr-fr --output phrase.wav --json
+outils/voix/bin/python transcrire.py phrase.wav phrase.txt
+```
+
+Sous Windows, Python se trouve dans `outils/voix/Scripts/python.exe`. Le premier appel télécharge les modèles, quelques centaines de mégaoctets. `transcrire.py` évite `hyperframes transcribe`, qui doit compiler Whisper et réclame des outils de développement.
 
 ## Contrôler et fabriquer la maquette
 
@@ -44,5 +68,5 @@ Les seize séquences, leurs durées et leurs fonctions sont décrites dans `SOUS
 3. Le rendu, puis `ffprobe` : la durée de l’image et du son correspond au plan.
 4. Une copie légère en 720p : `ffmpeg -n -i film-v1.mp4 -vf "scale=1280:720:flags=lanczos" -c:v libx264 -crf 18 -c:a copy film-v1-720p.mp4`.
 5. Sur les deux fichiers, `ffmpeg -i film-v1.mp4 -vf "freezedetect=n=-56dB:d=0.3,blackdetect=d=0.1" -an -f null -`. Une alerte désigne un passage à regarder. Si l’image est figée sans raison, ajoutez du mouvement ; ne relevez pas le seuil pour faire passer le test.
-6. Si le film a une voix, transcrivez-la et comparez au texte prévu. Signalez les mots différents sans affirmer que la prononciation est mauvaise.
+6. Si le film a une voix, transcrivez-la avec `transcrire.py` et comparez au texte prévu. Signalez les mots différents sans affirmer que la prononciation est mauvaise.
 7. Terminez par une liste courte : ce qui a été vérifié, ce qui a été corrigé, ce que la personne doit écouter ou décider.

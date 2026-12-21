@@ -9,3 +9,4 @@ controles/
 *.mp3
 .env*
 .DS_Store
+outils/
