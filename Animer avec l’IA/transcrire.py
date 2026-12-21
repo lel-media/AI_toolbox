@@ -27,7 +27,7 @@ if len(sys.argv) < 2:
     sys.exit(__doc__)
 
 modele = WhisperModel("small", device="cpu", compute_type="int8")
-segments, _ = modele.transcribe(lire_son(sys.argv[1]), language="fr")
+segments, _ = modele.transcribe(lire_son(sys.argv[1]), language="fr", vad_filter=True)  # ignore les silences
 entendu = []
 for s in segments:
     print(f"{s.start:6.2f} → {s.end:6.2f}  {s.text.strip()}")

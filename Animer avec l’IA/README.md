@@ -1,116 +1,260 @@
-# Animer avec l’IA : de la carte de vœux à la rétrospective
+# Animer avec l’IA : fabriquer un film en parlant à un agent
 
-Comment allonger un film de trente secondes sans commander un seul plan supplémentaire ? Pour les vœux 2027 des Électrons Libres, nous avons gardé trois plans de cinq secondes, changé leur ordre et raconté le reste avec les archives du journal. Le résultat dure une minute et demie. Vous allez reprendre **le code des seize séquences** et corriger un cadrage sans toucher aux quinze autres.
+Pour les vœux 2027 des Électrons Libres, nous n’avons ouvert aucun logiciel de montage. Nous avons écrit à un agent : une IA qui ne se contente pas de répondre, mais crée des fichiers, lance des commandes et regarde le résultat. Il a écrit le film sous forme de code, l’a fabriqué, a repéré trois défauts et les a corrigés.
 
-**Difficulté : intermédiaire.** Il faut ouvrir un terminal, exécuter des commandes et modifier une valeur dans un fichier. Vous n’avez besoin ni de Blender, ni de clé API, ni d’abonnement à un service de génération. Le guide peut aussi se suivre avec un assistant de code. Demandez-lui d’expliquer une commande à la fois, sans lui confier de secret.
+Ce tutoriel refait ce chemin en sept messages à copier. **Vous écrivez en français, l’agent s’occupe des commandes.** Le premier message vous donne une maquette animée de 90 secondes, avec le code des seize séquences de notre film. Le dernier vous donne le vôtre.
+
+**Difficulté : accessible, sans savoir coder.** Il faut un ordinateur, un abonnement à ChatGPT ou à Claude, et de quoi raconter quelque chose. Aucun achat d’image, de vidéo ou de voix n’est nécessaire.
 
 ![Dans la maquette : le titre du livre, deux cartes à comparer, le plasma et la signature](images/maquette.jpg)
 
-*Quatre captures de la maquette, à 25,90 s, 47,15 s, 66 s et 89 s. Les aplats animés remplacent les rushes et les images du journal. Le mot « DÉMO » remplace le logo. La piste audio est volontairement silencieuse.*
+*Quatre images de la maquette. Des aplats de couleur remplacent les photos et les vidéos du journal, et la piste sonore est silencieuse : vous partez d’un film qui fonctionne, sans nos images.*
 
-## 1. Partir d’une copie locale
+## Avec quoi nous avons fait le film
 
-Depuis la page du dépôt, choisissez **Code → Download ZIP**, décompressez l’archive et ouvrez un terminal dans le dossier `Animer avec l’IA`, à côté de `package.json`. Gardez les originaux de vos photos et enregistrements ailleurs.
-
-Installez [Node.js](https://nodejs.org/) 22.19 ou plus récent avec npm, ainsi que [FFmpeg](https://ffmpeg.org/download.html) et FFprobe. Utilisez une distribution FFmpeg avec le filtre `gradients` et l’encodeur `libx264`. Vérifiez que le terminal les trouve :
-
-```sh
-node --version
-npm --version
-ffmpeg -version
-ffprobe -version
-```
-
-Installez les versions du fichier de verrouillage, puis créez les fichiers de démonstration :
-
-```sh
-npm ci --ignore-scripts
-npm run demo
-npm run check
-npm run images
-```
-
-La première installation nécessite Internet. [HyperFrames](https://github.com/heygen-com/hyperframes) peut aussi télécharger un navigateur au premier contrôle. Le script [preparer.mjs](preparer.mjs) fabrique les images, les trois clips muets et les 90 secondes de silence sur votre ordinateur. Il ne consulte pas Grok ou ElevenLabs. Il recrée les bibliothèques et les polices locales mais laisse vos images, vidéos et pistes sonores déjà présentes en place.
-
-**Premier contrôle :** la sortie de `check` doit indiquer `ok: true`. Ouvrez les images du dossier `controles`. Si un fichier vidéo manque après une interruption, mettez le fichier incomplet de côté et relancez `npm run demo`. Si la commande `gradients` ou `libx264` manque, vérifiez l’installation de FFmpeg avant de continuer.
-
-Pour parcourir la vidéo à votre rythme, lancez `npm run preview`. Ouvrez l’adresse locale indiquée. Arrêtez la prévisualisation avec `Ctrl+C` avant de revenir aux commandes. Un double-clic sur `index.html` ne lance pas la chronologie.
-
-**Si Chrome ne répond pas.** Lors de notre test sur une installation neuve, la capture a dépassé le délai de 30 secondes. Nous avons indiqué à HyperFrames le chemin de l’exécutable Chrome Headless Shell déjà installé, puis relancé `npm run images`. Sous macOS ou Linux, utilisez `export HYPERFRAMES_BROWSER_PATH="/chemin/vers/chrome-headless-shell"` dans le même terminal, en remplaçant le chemin par le vôtre. Sous PowerShell, utilisez `$env:HYPERFRAMES_BROWSER_PATH="C:\chemin\vers\chrome-headless-shell.exe"`. Ne désactivez pas les protections du navigateur.
-
-## 2. Déplacer une seule image
-
-1. Choisissez une photo horizontale avec un sujet près du centre. Exportez-la en JPEG 16:9 sous le nom `assets/lel/livrechimie.jpg`, à la place du dégradé de démonstration.
-2. Dans [elan.js](elan.js), trouvez la fonction `chemistry`, puis `cover('livrechimie',time,427,1.04)`. Le troisième argument décale la photo en pixels. Remplacez `427` par `103` et enregistrez.
-3. Lancez `npm run images`. Gardez une copie de `controles/at-25.9s.png` ailleurs : la prochaine capture du même instant remplacera celle-ci.
-4. Remettez `427`, relancez `npm run images` et comparez. La photo s’est déplacée de 324 pixels vers la droite. Le titre n’a pas bougé. Retenez la valeur qui convient à votre photo, pas nécessairement la nôtre.
-
-Dans le film, le premier réglage cachait une partie du visage. Dans votre version, contrôlez aussi la transition vers la seconde image à 28 s. Le fichier `assets/lel/journee.jpg` prend alors le relais. Une seule image fixe ne permet pas de juger ce raccord.
-
-## 3. Comprendre les seize séquences
-
-Dans [index.html](index.html), trois balises `video` donnent le début et la durée de chaque plan. Le canevas vient par-dessus. Dans [elan.js](elan.js), cherchez `const frames` : chaque paire associe une seconde de départ à une fonction. La fonction reçoit le temps écoulé **depuis le début de sa scène**. À 47,15 s, `corrections` en est donc à 4,15 s. GSAP cadence le dessin. Three.js calcule les positions en perspective et Canvas dessine le résultat.
-
-| Secondes | Fonction | Ce que vous pouvez changer |
+| Pour… | Nous avons utilisé | Vous pouvez commencer avec |
 | --- | --- | --- |
-| 0–6 | `opening` | Accroche et sélection des couvertures dans `covers` |
-| 6–11 | `cities` | Première une, `municipales.jpg` |
-| 11–17 | `chamber` | Effectifs du conseil fictif et position des sièges |
-| 17–24 | `celeste` | Portrait, `jour.jpg`, et nom affiché |
-| 24–31 | `chemistry` | Deux couvertures et leur décalage |
-| 31–37 | `school` | Barres sur une échelle commune, écarts en points |
-| 37–43 | `check` | Chiffre à révéler et contexte |
-| 43–49 | `corrections` | Deux périodes à distinguer et travelling |
-| 49–55 | `water` | Question, unité et périmètre de la mesure |
-| 55–60 | `research` | Premier clip et légende |
-| 60–64 | `neptune` | Objet, orbites et degré d’incertitude |
-| 64–69 | `plasma` | Deuxième clip et compteur |
-| 69–75 | `tunnel` | Traversée des unes et retour de Céleste |
-| 75–80 | `story` | Dernière illustration et chute |
-| 80–85 | `thanks` | Troisième clip et remerciements |
-| 85–90 | `finale` | Horizon fixe, logo, millésime et adresse |
+| parler à l’agent | [T3 Code](https://t3.codes), application gratuite et libre | la même |
+| faire le travail | Codex, l’agent d’OpenAI, relié à un compte ChatGPT (modèle GPT-6.3 Astra) | Codex avec ChatGPT, ou Claude Code avec Claude |
+| dessiner et animer | [HyperFrames](https://github.com/heygen-com/hyperframes), qui transforme une page web en vidéo | la même chose : l’agent l’installe |
+| trois plans de cinq secondes | Grok Imagine, avec un abonnement Grok | rien, votre téléphone ou le générateur de votre choix |
+| la voix | ElevenLabs, voix de synthèse « Antoine » | votre voix, ou une voix gratuite calculée sur votre ordinateur |
+| la musique | [*Titan*](https://www.scottbuckley.com.au/library/titan/), de Scott Buckley, sous licence CC BY 4.0 | le même morceau, en le créditant, ou aucun |
+| contrôler | FFmpeg pour les fichiers, Whisper pour retranscrire la voix | la même chose : l’agent s’en charge |
 
-Si vous changez une durée, reportez les nouveaux départs dans `frames`, dans les balises vidéo et dans les repères de `calendar`. Ajustez la piste sonore et la durée totale dans le HTML et la chronologie GSAP. Pour un premier essai, gardez les durées et changez seulement une image ou un texte.
+Pas de Blender, pas de logiciel de montage. HyperFrames fournit aussi des *compétences* : des fiches de méthode que l’agent lit avant de travailler.
 
-## 4. Remplacer les trois mouvements, si nécessaire
+## Comment ça s’est passé
 
-Les [six consignes originales et la direction de voix](PROMPTS.md) permettent d’étudier la méthode sans payer une nouvelle génération. Dans le film, trois images ont servi de départ à trois plans de cinq secondes. Ces images de fiction ne sont pas des documents scientifiques. Vous pouvez tout aussi bien utiliser des prises tournées avec votre téléphone.
+Notre film est la quatrième version. Il a fallu trois changements de cap pour y arriver.
 
-| Début | Fichier de remplacement | Sujet du film |
+| Version | Ce que nous avons demandé | Ce que l’agent a livré | Du message au film |
+| --- | --- | --- | --- |
+| 1 | Une minute de vœux chaleureux, avec des faits vérifiés | Deux souris en feutrine et une valse. Propre, mais trop sage pour le journal | 47 min |
+| 2 | Plus d’élan, de science et d’énergie | Trois plans animés par Grok et 45 secondes programmées | 36 min |
+| 3 | Parler aussi de Céleste, l’IA du journal | Une scène et une phrase refaites, le reste conservé | 17 min |
+| 4 | « Une vraie rétrospective, même si ça fait 1 min 30 » | Un nouveau récit en seize scènes, sans générer un plan de plus | 26 min |
+
+Ces durées sont celles de l’agent, outils déjà installés. Les deux premiers briefs ont été mis en forme par un autre agent, Claude, à partir de nos indications ; les deux dernières demandes tenaient en une phrase. Tout est dans [Nos vraies consignes](PROMPTS.md).
+
+## Les sept messages en un coup d’œil
+
+| Message | Ce que vous obtenez | Codex, dans T3 Code | Claude Code |
+| --- | --- | --- | --- |
+| 1 | La maquette de 90 secondes, fabriquée sur votre ordinateur | 8 min 30 | 5 min |
+| 2 | La même, avec deux mots changés | 3 min | 35 s |
+| 3 | Le plan de votre film | 1 min | 30 s |
+| 4 | La voix, gratuite | 4 min | 1 min 30 |
+| 5 | Votre film | 10 min | 4 min 30 |
+| 6 | Une correction | 3 min | 2 min |
+| 7 | Le contrôle final et les crédits | 2 min 30 | 1 min |
+
+Avant publication, un agent a joué votre rôle et envoyé ces messages dans des dossiers vides, sous Linux, sur un ordinateur puissant : le vôtre sera peut-être plus lent. Pour Claude Code, nous avions masqué Node.js, FFmpeg et Python ; il les a ajoutés seul. La maquette et la voix ont aussi été fabriquées sur un Mac. **Nous n’avons pas essayé Windows.**
+
+## 1. Installer l’application et la relier à ChatGPT
+
+1. Téléchargez [T3 Code](https://t3.codes/download) pour Mac, Windows ou Linux, installez-le et ouvrez-le. L’application est en anglais ; vous pourrez parler français à l’agent.
+2. Sur la page d’accueil, à droite de **Codex**, cliquez sur **Set up**. T3 Code installe l’agent, puis ouvre la page de connexion de ChatGPT. Connectez-vous et revenez dans l’application.
+3. Quand **Ready** s’affiche en vert, cliquez sur **Start**.
+
+![La page d’accueil de T3 Code : Codex est prêt, Claude reste à configurer](images/01-agents.png)
+
+**Vous préférez Claude ?** Cliquez sur **Set up** à côté de Claude et connectez-vous à votre compte. La suite est identique.
+
+**Vous ne voulez pas de T3 Code ?** Ouvrez un dossier vide dans l’application [Codex](https://chatgpt.com/codex) ou dans l’onglet **Code** de l’application [Claude](https://claude.com/download), et envoyez les mêmes messages.
+
+T3 Code ne vend pas d’IA : il se sert de l’abonnement que vous avez déjà. Au moment d’écrire ces lignes, il faut au moins ChatGPT Plus ou Claude Pro. Un film consomme une part sensible du quota ; si l’agent s’arrête parce que la limite est atteinte, la conversation reprendra au même endroit.
+
+## 2. Créer le dossier du film
+
+1. À côté de **Search**, cliquez sur l’icône aux trois traits, puis sur **Add project** et **Local folder**.
+2. Tapez `atelier-film/` et cliquez sur **Create & Add**.
+3. Sous la zone de message, cliquez sur **Full access** et choisissez **Auto** : l’agent avance seul sur les gestes courants et une vérification s’ajoute avant les actions risquées.
+
+![Création du dossier atelier-film dans T3 Code](images/02-dossier.png)
+
+L’agent travaillera dans ce dossier. N’y mettez que des documents que vous acceptez de transmettre au service d’IA.
+
+## 3. Message 1 : obtenir un film qui marche
+
+Copiez ce message, collez-le, envoyez-le.
+
+```text
+Je veux fabriquer un film avec toi. Je ne suis pas développeur : c’est toi qui lances les commandes, et tu m’expliques chaque étape en une phrase simple.
+
+1. Récupère dans ce dossier le contenu du dossier « Animer avec l’IA » du dépôt public https://github.com/lel-media/AI_toolbox, puis lis AGENTS.md et suis ses consignes.
+2. Installe ce que demande la maquette : HyperFrames, ses bibliothèques et son navigateur. S’il manque Node.js ou FFmpeg, ajoute-les dans le dossier outils, comme l’explique AGENTS.md. Tu as mon accord pour tout cela.
+3. Contrôle la maquette et regarde toi-même les captures.
+4. Fabrique la vidéo de la maquette et donne-moi son emplacement pour que je l’ouvre.
+
+Ne crée aucun compte, n’achète rien et ne me demande aucun mot de passe.
+```
+
+![Le premier message, prêt à partir dans T3 Code](images/03-message.png)
+
+**Vous devez obtenir** `renders/retrospective.mp4` : 90 secondes en haute définition, sans son. L’agent vous donne le lien pour l’ouvrir.
+
+S’il demande une permission, lisez la phrase qui l’accompagne. Il a besoin d’écrire dans `atelier-film` et de télécharger les outils cités dans [AGENTS.md](AGENTS.md). Node.js et FFmpeg, s’ils manquent, vont dans le dossier du film : aucun mot de passe administrateur, et supprimer le dossier suffit à les enlever. Le navigateur qui dessine les images et, plus tard, les modèles de voix sont rangés à part, dans le cache de votre ordinateur.
+
+## 4. Message 2 : changer une chose, une seule
+
+C’est la démonstration qui nous a convaincus. Dans une vidéo générée, modifier un mot oblige à relancer le plan, sans garantie de retrouver le même. Ici, l’agent change quelques mots et tout le reste demeure.
+
+```text
+Montre-moi que je peux changer le film sans tout refaire. Dans la maquette, à 24 secondes, remplace « NATURELLEMENT » par « UN DIMANCHE » et « CHIMIQUE » par « À VÉLO ». Ne touche à rien d’autre. Montre-moi la même image avant et après, puis dis-moi en deux phrases ce que tu as modifié.
+```
+
+**Vous devez obtenir** ces deux images. Dans notre essai, l’agent a modifié deux lignes sur les 451 du fichier.
+
+![Le même instant de la maquette, avant et après la demande](images/04-avant-apres.jpg)
+
+## 5. Message 3 : écrire le plan avant le film
+
+Le dossier contient des [notes d’exemple](exemple/notes.md) sur une association inventée, les Vélos du Canal. Gardez-les pour un premier essai. Ensuite, déposez vos propres textes et photos dans `atelier-film` et remplacez les deux phrases du début.
+
+```text
+Maintenant, mon film. Sujet : les vœux d’une association, 30 secondes. Mes notes sont dans exemple/notes.md.
+
+Avant d’écrire la moindre ligne de code, prépare mon-film/plan.md : un tableau avec, pour chaque scène, le début, la fin, ce qu’on voit, le texte à l’écran, la phrase dite et la source.
+- Une seule idée par scène, et un fil conducteur du début à la fin.
+- N’invente aucun chiffre, aucune date, aucune citation. Si une information manque, écris « à vérifier ».
+- Signale au maximum trois moments où une vraie prise de vue serait plus forte qu’un dessin.
+
+Montre-moi le plan et attends mon accord.
+```
+
+**Vous devez obtenir** un tableau à relire comme un scénario. C’est le moment où changer d’avis ne coûte rien : « Enlève la scène 3 », « Commence par la sortie de nuit », « Trop solennel, plus simple ». Si l’agent écrit « à vérifier » à côté d’une source qu’il n’a pas sous les yeux, c’est voulu.
+
+![Le début du plan écrit par l’agent pour les Vélos du Canal](images/05-plan.png)
+
+### Et les plans filmés ?
+
+Notre film n’en contient que trois, de cinq secondes chacun : un reflet dans des lunettes, un anneau de plasma, un lever de soleil vu de l’espace. Tout le reste est dessiné en code. Pour faire pareil, demandez d’abord les textes à l’agent :
+
+```text
+Relis mon-film/plan.md et choisis les moments, trois au maximum, où une prise de vue serait plus forte qu’un dessin. Pour chacun, écris deux consignes en anglais : une pour créer une image fixe en 16:9, une pour animer cette image pendant cinq secondes. Même lumière et mêmes couleurs partout, aucun texte ni logo dans l’image, de la place pour mon titre. Ajoute la traduction en français. Ne lance aucun service payant : je m’en occupe.
+```
+
+Collez la première consigne dans [Grok Imagine](https://grok.com/imagine) ou dans le générateur de votre choix, gardez une image réussie, puis demandez son animation pendant cinq secondes. Vous pouvez aussi filmer avec votre téléphone. Rangez les vidéos dans `mon-film/rushes` et prévenez l’agent : « Mes trois plans sont dans rushes, regarde-les et dis-moi si l’un d’eux pose problème. »
+
+Au tarif destiné aux développeurs, nos trois images et nos trois plans auraient coûté 2,16 euros. Commencez par un seul : le deuxième se décide mieux une fois le premier dans le montage.
+
+## 6. Message 4 : la voix d’abord
+
+La voix donne le rythme. Il vaut mieux l’enregistrer avant d’animer, sinon les scènes devront être recalées.
+
+```text
+D’accord pour le plan. Je n’ai pas de prise de vue : remplace-les par des scènes dessinées.
+
+Fais la voix du film sur mon ordinateur, gratuitement, avec la voix française fournie par HyperFrames. Tu as mon accord pour installer ce que demande AGENTS.md pour la voix et la transcription. Mesure la durée de chaque phrase et ajuste les scènes. Si une phrase est trop longue, raccourcis le texte, ne change pas la vitesse. Transcris ensuite la voix et compare-la au texte prévu.
+Pas de musique pour l’instant.
+
+Donne-moi le fichier son pour que je l’écoute avant le montage.
+```
+
+**Vous devez obtenir** un fichier son et la liste des mots douteux. Dans notre essai, la transcription a compris « ouvre » au lieu de « ouvrait ». Écoutez surtout ces passages : l’erreur peut venir de la voix ou de la transcription. Pour corriger, écrivez par exemple : « Refais seulement la phrase 3, avec : *En juin, on a roulé de nuit le long du canal.* »
+
+**Avec votre propre voix.** Lisez le texte avec le dictaphone de votre téléphone, une phrase à la fois, et déposez les fichiers dans `mon-film/son`. C’est souvent le plus chaleureux.
+
+**Avec ElevenLabs, comme nous.** Collez le texte sur [le site](https://elevenlabs.io), choisissez une voix, téléchargez le fichier et déposez-le au même endroit. L’offre gratuite permet d’essayer ; la licence commerciale commence avec la première offre payante. Ne donnez pas votre mot de passe à l’agent.
+
+**Pour la musique,** déposez dans `mon-film/son` un morceau que vous avez le droit d’utiliser, avec son auteur et sa licence, et dites à l’agent de la baisser sous la voix.
+
+## 7. Message 5 : monter le film
+
+```text
+La voix me va. Monte le film dans mon-film/ avec HyperFrames, aux couleurs de mes notes.
+- Gros titres, lisibles sur un téléphone, une seule information à la fois.
+- Le mouvement doit aider à comprendre : une carte arrive quand la voix en parle, un compteur monte quand on dit un chiffre.
+- Les raccords s’enchaînent, sans écran vide ni image figée.
+
+Regarde toi-même une capture par scène et une par raccord, corrige ce qui gêne, puis fabrique film-v1.mp4 et sa copie légère en 720p. Contrôle les deux fichiers comme le demande AGENTS.md. Termine par ce que tu as corrigé et ce que je dois vérifier moi-même.
+```
+
+**Vous devez obtenir** `mon-film/rendus/film-v1.mp4`. C’est l’étape la plus longue. Votre film ne sera pas identique au nôtre : le plan, les chiffres et la voix guident l’agent, mais il invente les dessins. Voici ce que Codex a rendu dans notre essai, à partir des seules notes d’exemple :
+
+![Six images du film réalisé par Codex](images/06-film.jpg)
+
+Et voici celui de Claude Code, avec les mêmes messages :
+
+![Six images du film réalisé par Claude Code](images/08-film-claude.jpg)
+
+Les deux durent 30 secondes, avec la voix gratuite : [le film de Codex](exemple/film-codex.mp4), corrigé à l’étape suivante, et [celui de Claude Code](exemple/film-claude.mp4), corrigé au contrôle final.
+
+Avant de répondre, Codex avait agrandi les dates, éclairci des titres trop sombres à leur arrivée et retiré un « 0 » qui s’affichait avant un compteur. Son contrôle a aussi repéré une image figée pendant presque une seconde ; il a refabriqué le film sans attendre qu’on le lui demande.
+
+## 8. Message 6 : corriger en parlant
+
+Regardez le film sur un téléphone, avec un casque. Pour chaque défaut, donnez **un instant**, **ce qui doit changer** et **ce qui ne doit pas bouger**. Vous pouvez coller une capture d’écran dans la conversation.
+
+Dans le film de Codex, aucun contrôle ne signalait de problème. Pourtant, la scène des enfants restait difficile à comprendre : deux mains sans corps autour d’une roue. Voici le message envoyé, à adapter à ce que vous voyez dans le vôtre :
+
+```text
+À 16 secondes, on comprend mal les deux mains. Remplace-les par une personne adulte et un enfant, de chaque côté de la roue, dans le même style que le cycliste. Ne change rien d’autre. Montre-moi la même image avant et après. Quand c’est bon, fabrique film-v2.mp4 et sa copie légère, sans effacer la première version.
+```
+
+**Vous devez obtenir** l’image avant et après, puis un deuxième film. Ici, seules les six secondes de cette scène ont changé ; la voix et les autres scènes sont restées identiques.
+
+![La scène des enfants, avant et après notre message](images/07-correction.jpg)
+
+Dans nos vœux 2027, voici ce qui n’allait pas et ce qui a été fait :
+
+| Le défaut | Qui l’a vu | La correction |
 | --- | --- | --- |
-| 55 s | `assets/humaine-muet.mp4` | Reflet dans les lunettes |
-| 64 s | `assets/fusion-muet.mp4` | Anneau de plasma |
-| 80 s | `assets/orbite-muet.mp4` | Lever du soleil |
+| À la 26e seconde, le titre couvrait un visage | L’agent, sur ses captures | La photo a glissé de 324 pixels, le titre n’a pas bougé |
+| La transcription comprenait « c’est l’est-aîné » au lieu de « Céleste est née » | L’agent, en comparant les textes | Deux phrases réécrites et réenregistrées, pas toute la voix |
+| Sur la copie légère, une scène paraissait figée | L’agent, avec un contrôle automatique | Un lent mouvement de caméra ajouté |
+| Le film manquait de consistance | **Nous** | Un nouveau récit |
 
-Par exemple, partez d’une vidéo `source.mp4` d’au moins cinq secondes. Exportez un fichier distinct, vérifiez le recadrage central, puis remplacez le clip voulu. La deuxième commande prépare le fond des cinq dernières secondes si vous remplacez le survol orbital. Déplacez alors `nouvel-horizon.jpg` vers `assets/orbite-fin.jpg`.
+Les trois premiers défauts se mesurent. Le quatrième, aucune commande ne le détecte.
 
-```sh
-ffmpeg -n -i source.mp4 -t 5 -vf "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,fps=30" -an -c:v libx264 -pix_fmt yuv420p nouveau-plan.mp4
-ffmpeg -n -ss 4.96 -i nouveau-plan.mp4 -frames:v 1 nouvel-horizon.jpg
+## 9. Message 7 : vérifier avant de partager
+
+```text
+Fais un dernier contrôle de la version que je veux partager, en haute définition et en copie légère : durée, images figées ou noires, textes coupés, fautes, chiffres et dates conformes à mes sources, voix conforme au plan. Compare aussi avec la version précédente pour vérifier que mes corrections n’ont rien cassé.
+
+Donne-moi ensuite trois listes courtes : ce que tu as vérifié, ce que tu n’as pas pu vérifier, ce que je dois écouter ou décider. Ajoute les crédits à indiquer sous la vidéo. Ne publie rien.
 ```
 
-## 5. Caler une voix sans refaire toute la narration
+**Vous devez obtenir** la liste de ce qui a été vérifié, celle de ce qui ne l’a pas été, et les crédits à mettre sous la vidéo.
 
-Enregistrez votre propre voix ou une voix dont vous avez les droits. Commencez par une seule phrase à 17 s, puis laissez de la place à la suivante à 20,18 s. Dans notre premier essai, le logiciel de transcription comprenait mal « Céleste est née ». Nous avons repris « Le vingt-sept mai, on vous présentait Céleste », sans refaire les autres scènes. Écoutez la jonction : la transcription ne donne pas le ton.
+Lisez-la avant d’envoyer votre film. Dans notre essai, Claude Code a déconseillé de partager le sien : à la 22e seconde, la carte du 9 janvier touchait l’atelier dessiné à côté, et il ne l’avait pas vu en montant le film. Voici la réponse envoyée :
 
-Dans votre éditeur audio, placez les phrases sur une piste, la musique et les effets sur deux autres. Atténuez la musique sous les phrases. Exportez le mélange sur **exactement 90 secondes**, en WAV PCM stéréo à 48 kHz, puis remplacez `assets/mix.wav`. Les trois clips restent muets. Il ne faut pas ajouter une deuxième piste de voix dans le HTML.
-
-## 6. Vérifier le fichier que les lecteurs recevront
-
-```sh
-npm run check
-npm run render
-ffprobe -v error -show_entries stream=codec_type,width,height,duration,nb_frames -of csv=p=0 renders/retrospective.mp4
-ffmpeg -n -i renders/retrospective.mp4 -vf "scale=1280:720:flags=lanczos" -c:v libx264 -crf 18 -c:a copy renders/lecture.mp4
-ffmpeg -i renders/lecture.mp4 -vf "freezedetect=n=-56dB:d=0.3" -an -f null -
+```text
+Oui, corrige la carte du 9 janvier, et rien d’autre. Montre-moi la même image avant et après, puis fabrique film-v3.mp4 et sa copie légère, sans effacer les autres versions.
 ```
 
-Visez 2 700 images à 30 images par seconde et 90 secondes pour chaque piste. Avant un nouvel export, renommez les fichiers que vous souhaitez conserver. `freeze_start` signale un passage à regarder, pas nécessairement une erreur. Les fonds de démonstration peuvent produire des alertes différentes de celles du film. Pour contrôler le fichier 1080p, remplacez `lecture.mp4` par `retrospective.mp4` dans la dernière commande.
+Un peu plus d’une minute après, la carte était corrigée. Le reste du film et la voix n’avaient pas bougé.
 
-Notre premier fichier 1080p passait le test. La copie 720p déclenchait sept alertes entre 46 et 49 s. En cause : les cartes ne bougeaient plus assez après compression. Dans `corrections`, `const approach=.939+time*.019` fait avancer la caméra pendant six secondes, de 93,9 à 105,3 % de l’échelle initiale. Nous avons conservé le même seuil. Contrôlez les deux fichiers et écoutez la version finale sur le téléphone qui servira à la lire.
+![La carte du 9 janvier, avant et après la réponse](images/09-controle.jpg)
+
+Il reste quatre choses que l’agent ne fera pas à votre place :
+
+- **Écouter le film en entier.** Dans notre installation, l’agent ne perçoit pas le son. Une transcription repère un mot douteux, pas un ton qui sonne faux.
+- **Vérifier vos droits** sur les photos, la musique, les logos et les voix.
+- **Demander leur accord** aux personnes reconnaissables.
+- **Signaler les images et les voix de synthèse** lorsqu’on pourrait les prendre pour des vraies.
+
+## Si ça coince
+
+| Ce qui se passe | Ce que vous écrivez |
+| --- | --- |
+| L’agent demande s’il peut installer un outil | « Oui, dans le dossier outils, comme l’explique AGENTS.md. » |
+| Il s’arrête au milieu | « Reprends où tu en étais et va jusqu’à la vidéo. » |
+| Les captures n’aboutissent pas | « Le navigateur ne répond pas. Suis la solution prévue dans AGENTS.md. » |
+| Le film est rempli de textes | « Une idée et moins de huit mots par scène. Montre-moi trois captures avant de tout refaire. » |
+| Une correction en a cassé une autre | « Reviens à la version précédente de cette scène et ne change que… » |
+| Vous ne comprenez pas sa réponse | « Explique-le-moi sans vocabulaire technique, en trois phrases. » |
 
 ## Ce que contient le dossier
 
-Le dessin et la chronologie viennent de la quatrième version des vœux 2027. Le chargement des polices a été adapté pour la maquette. Les textes à l’écran sont des exemples datés de décembre 2026. Vérifiez vos sources et remplacez les mentions du journal, les noms et la signature avant de diffuser votre propre film.
+- [AGENTS.md](AGENTS.md) : les consignes que l’agent lit avant de commencer. Claude Code les trouve par `CLAUDE.md`. Vous pouvez les lire aussi : elles sont en français.
+- [PROMPTS.md](PROMPTS.md) : nos vraies demandes, les textes envoyés à Grok et la direction de voix.
+- [SOUS-LE-CAPOT.md](SOUS-LE-CAPOT.md) : les seize séquences, leurs durées, et les commandes pour ceux qui préfèrent le terminal.
+- [exemple](exemple) : les notes de l’association inventée et les deux films qui en sont sortis.
+- [transcrire.py](transcrire.py) : la transcription de la voix, sur votre ordinateur, pour la comparer au texte prévu.
+- `elan.js`, `index.html` et `preparer.mjs` : le code de la maquette.
 
-La [licence du dépôt](../LICENSE) concerne le code fourni. Les dépendances gardent leurs propres licences. Les illustrations du journal, ses fichiers de marque, la voix, les clips générés et la musique ne sont pas fournis. Le film original utilisait [Titan de Scott Buckley](https://www.scottbuckley.com.au/library/titan/) sous [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), extrait de 77,8 à 167,8 s, raccourci, atténué, fondu et mixé. Si vous reprenez ce morceau, créditez-le et indiquez vos propres modifications.
+Le dessin et la chronologie viennent de la quatrième version des vœux 2027. Les textes à l’écran sont des exemples datés de décembre 2026 : remplacez les mentions du journal, les noms et la signature avant de diffuser votre film. La [licence du dépôt](../LICENSE) concerne le code fourni ; les bibliothèques gardent la leur. Les illustrations du journal, son logo, la voix, les plans générés et la musique ne sont pas fournis. *Titan*, de Scott Buckley, est sous [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) : si vous le reprenez, créditez-le et indiquez vos modifications.
+
+Films d’exemple : association et chiffres inventés ; dessins et montage réalisés par Codex et par Claude Code, avec HyperFrames ; voix de synthèse [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) « Siwis », issue de la [base SIWIS](https://doi.org/10.7488/ds/1705) (CC BY 4.0) ; polices libres, sous licence SIL OFL.

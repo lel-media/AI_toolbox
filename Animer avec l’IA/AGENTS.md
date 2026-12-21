@@ -64,7 +64,7 @@ Les seize séquences, leurs durées et leurs fonctions sont décrites dans `SOUS
 ## Contrôler avant de dire que c’est fini
 
 1. `npx hyperframes check --json` sans erreur.
-2. Une capture au milieu de chaque scène et une à chaque raccord. Regardez-les : texte coupé, lettres sur un visage, éléments superposés, faute de frappe.
+2. Une capture au milieu de chaque scène, une à chaque raccord et une dès qu’un texte est affiché en entier. Regardez-les : texte coupé, lettres sur un visage, éléments superposés, faute de frappe.
 3. Le rendu, puis `ffprobe` : la durée de l’image et du son correspond au plan.
 4. Une copie légère en 720p : `ffmpeg -n -i film-v1.mp4 -vf "scale=1280:720:flags=lanczos" -c:v libx264 -crf 18 -c:a copy film-v1-720p.mp4`.
 5. Sur les deux fichiers, `ffmpeg -i film-v1.mp4 -vf "freezedetect=n=-56dB:d=0.3,blackdetect=d=0.1" -an -f null -`. Une alerte désigne un passage à regarder. Si l’image est figée sans raison, ajoutez du mouvement ; ne relevez pas le seuil pour faire passer le test.
