@@ -15,8 +15,8 @@ Ce dossier accompagne le tutoriel n° 4 des Électrons Libres. La personne qui v
 
 1. Vérifiez `node --version` (22.19 ou plus récent), `npm --version`, `ffmpeg -version` et `ffprobe -version`. FFmpeg doit proposer l’encodeur `libx264` et le filtre `gradients`. S’il manque un outil, suivez « S’il manque un outil » ci-dessous.
 2. À la racine de ce dossier : `npm ci --ignore-scripts`, puis `npm run demo`. Le script `preparer.mjs` fabrique les images, les trois clips muets et 90 secondes de silence. Il n’appelle aucun service extérieur et n’écrase pas les médias déjà présents.
-3. `npx hyperframes browser ensure` trouve ou télécharge le navigateur qui dessine les images.
-4. `npx hyperframes skills update` installe les compétences HyperFrames dans le dossier de l’utilisateur. Si HyperFrames refuse parce que ce dossier est modifiable par d’autres comptes, expliquez-le et demandez l’accord avant de changer ses droits. Si des compétences du même nom existent déjà, dites-le avant de les remplacer. Lisez ensuite `~/.agents/skills/hyperframes/SKILL.md`, puis `hyperframes-cli` et `media-use` au moment d’en avoir besoin. Elles donnent les règles du format ; ne travaillez pas de mémoire.
+3. `npx hyperframes telemetry disable` coupe les statistiques d’usage qu’HyperFrames envoie par défaut. `npx hyperframes browser ensure` trouve ou télécharge ensuite le navigateur qui dessine les images.
+4. Lisez `node_modules/hyperframes/dist/skills/hyperframes/SKILL.md`, puis `hyperframes-cli` et `media-use`, dans le même dossier, au moment d’en avoir besoin. Ces compétences donnent les règles du format ; ne travaillez pas de mémoire. Elles sont fournies avec la bibliothèque : n’exécutez pas `hyperframes skills update`, qui les copierait dans le dossier personnel et pourrait y remplacer des versions existantes.
 
 ### S’il manque un outil
 
