@@ -1,0 +1,11 @@
+node_modules/
+.hyperframes/
+.gates.jsonl
+assets/
+renders/
+controles/
+*.mp4
+*.wav
+*.mp3
+.env*
+.DS_Store

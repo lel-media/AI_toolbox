@@ -1,0 +1,20 @@
+{
+  "name": "lel-atelier-retrospective",
+  "private": true,
+  "engines": { "node": ">=22.19.0" },
+  "scripts": {
+    "demo": "node preparer.mjs",
+    "check": "hyperframes check --json",
+    "preview": "hyperframes preview",
+    "images": "hyperframes snapshot --at 25.9,47.15,57,66,82,89 --no-end --keep --output controles",
+    "render": "hyperframes render --quality delivery --fps 30 -o renders/retrospective.mp4"
+  },
+  "devDependencies": {
+    "@fontsource/barlow-condensed": "5.3.1",
+    "@fontsource/poppins": "5.3.1",
+    "esbuild": "0.28.2",
+    "gsap": "3.15.0",
+    "hyperframes": "0.10.46",
+    "three": "0.170.0"
+  }
+}
