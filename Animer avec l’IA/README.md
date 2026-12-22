@@ -1,5 +1,16 @@
 # Animer avec l’IA : fabriquer un film en parlant à un agent
 
+[![Le film de vœux 2027 des Électrons Libres, en accéléré](voeux/images/apercu-lel.webp)](https://github.com/lel-media/AI_toolbox/raw/main/Animer%20avec%20l%E2%80%99IA/voeux/films/les-electrons-libres-2027.mp4)
+
+*Nos vœux 2027, fabriqués en parlant à un agent. [Voir le film](https://github.com/lel-media/AI_toolbox/raw/main/Animer%20avec%20l%E2%80%99IA/voeux/films/les-electrons-libres-2027.mp4) (90 secondes, 17 Mo, avec le son). Le regard, l’anneau de lumière et le lever de soleil sont des plans générés par IA ; la voix est une voix de synthèse. Musique : « Titan », Scott Buckley, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
+
+**Deux chemins, selon ce que vous voulez.**
+
+- **Le même film pour votre marque.** Le moteur est prêt : vous donnez l’adresse de votre site et les moments de votre année, l’agent fait le reste. → [Refaites nos vœux](voeux/README.md)
+- **Apprendre à tout fabriquer**, du personnage à la dernière image, pour raconter n’importe quelle histoire. → C’est la suite de cette page.
+
+## Le film que nous allons fabriquer
+
 Une association veut annoncer son bal par un film d’une minute, avec un accordéoniste qui garde la même tête du début à la fin. C’est l’exemple de notre article ; ici, nous fabriquons le film pour de vrai, et vous pouvez le refaire.
 
 Vous n’ouvrirez ni logiciel de montage, ni logiciel de 3D. Vous écrivez en français à un agent : une IA qui ne se contente pas de répondre, mais crée des fichiers, lance des commandes et regarde le résultat. **Il s’occupe de la technique ; vous choisissez, vous refusez, vous décidez.**
@@ -579,6 +590,7 @@ Comparez avec l’accordéon de Blender, plus haut : c’est la différence entr
 
 ## Ce que contient le dossier
 
+- [voeux](voeux) : le kit pour refaire nos vœux avec votre marque, le film des Électrons Libres et un film d’exemple.
 - [exemple](exemple) : les notes du bal, Firmin et sa planche, les images, l’accordéon en 3D avec son script, les deux plans filmés, la musique et les films.
 - [AGENTS.md](AGENTS.md) : les consignes que l’agent lit avant de commencer. Claude Code les trouve par `CLAUDE.md`. Vous pouvez les lire aussi : elles sont en français.
 - [PROMPTS.md](PROMPTS.md) : nos demandes pour les vœux, et toutes les consignes envoyées aux générateurs pour le bal.
@@ -586,7 +598,7 @@ Comparez avec l’accordéon de Blender, plus haut : c’est la différence entr
 - [voix.py](voix.py), [mixer.py](mixer.py) et [transcrire.py](transcrire.py) : la voix par ElevenLabs, le mixage, et la transcription qui sert à comparer la voix au texte.
 - `elan.js`, `index.html` et `preparer.mjs` : le code de la maquette, tiré de nos vœux 2027. Ses textes sont des exemples : remplacez les mentions du journal, les noms et la signature avant de diffuser votre film.
 
-La [licence du dépôt](../LICENSE) concerne le code fourni ; les bibliothèques gardent la leur. Les illustrations du journal, son logo, la voix et les plans de nos vœux ne sont pas fournis.
+La [licence du dépôt](../LICENSE) concerne le code fourni ; les bibliothèques gardent la leur. Notre film de vœux est montré comme modèle : les illustrations du journal, son logo, la voix et les plans filmés qu’il contient ne sont pas réutilisables.
 
 **Film d’exemple.** Association, chiffres et personnages inventés. Images de synthèse créées par Codex ; deux plans animés par Grok Imagine ; accordéon modélisé dans Blender ; montage de Codex et de Claude Code avec HyperFrames. Voix de synthèse : ElevenLabs pour le film de Codex, [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) « Siwis », issue de la [base SIWIS](https://doi.org/10.7488/ds/1705) (CC BY 4.0), pour celui de Claude Code. Polices libres, sous licence SIL OFL.
 

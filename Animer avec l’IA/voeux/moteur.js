@@ -136,9 +136,12 @@
   const cote = s => s.cote === 'droite' ? { x: 935, sens: -1, cible: 540 } : { x: 113, sens: 1, cible: 1400 };
   function cadrer(nom, sujet, temps, c, zoom = 1.09) {
     bande(0, 0, 1920, 1080, fond); const image = images[nom]; if (!image) return ciel(temps);
-    const entre = elan(temps / .85), k = max(1920 / image.width, 1080 / image.height) * (zoom + .019 * temps + .13 * (1 - entre)), w = image.width * k, h = image.height * k;
-    const x = max(c.sens > 0 ? 2010 - w : 1360 - w, min(c.sens > 0 ? 560 : -90, c.cible - sujet[0] * w)), y = max(1125 - h, min(-45, 540 - sujet[1] * h));
-    dans(960, 540, -.014 + .004 * temps, 1, () => ctx.drawImage(image, x - 960 + c.sens * (100 * (1 - entre) - temps * 8), y - 540 + 12 * sin(temps * .8), w, h));
+    const haute = image.width < image.height * 1.25, entre = elan(temps / .85), k = max((haute ? 1030 : 1920) / image.width, 1080 / image.height) * (zoom + .019 * temps + .13 * (1 - entre)), w = image.width * k, h = image.height * k;
+    const x = haute ? (c.sens > 0 ? 2010 - w : -90) : max(c.sens > 0 ? 2010 - w : 1360 - w, min(c.sens > 0 ? 560 : -90, c.cible - sujet[0] * w)), y = max(1125 - h, min(-45, 540 - sujet[1] * h));
+    dans(960, 540, -.014 + .004 * temps, 1, () => {
+      const gauche = x - 960 + c.sens * (100 * (1 - entre) - temps * 8), bas = y - 540 + 12 * sin(temps * .8); ctx.drawImage(image, gauche, bas, w, h); if (!haute) return;
+      const d = c.sens > 0 ? gauche : gauche + w; bande(d - 330 + 165 * (1 + c.sens) - 3, bas - 3, 336, h + 6, ombre(d - 3 * c.sens, 0, d + 330 * c.sens, 0, fond, 1, .72, .25, 0)); // une image en hauteur tient sur un côté, bord fondu
+    });
     const bord = c.sens > 0 ? [0, 1750] : [1920, 170]; bande(0, 0, 1920, 1080, ombre(bord[0], 0, bord[1], 0, melange(fond, nuit, .4), 1, .99, .91, .38, 0, 0));
     vol(temps, .66, .29);
   }
@@ -198,7 +201,7 @@
   const cube = new THREE.BoxGeometry(69, 68, 64).attributes.position;
   types.gradins = (s, t) => { // un hémicycle de blocs : une part d'un tout
     ciel(t); vol(t + 1, .4, .46); halo(1420, 462, 655, accent, .33); viser(1420 - 145 * elan(t / 1.05) - t * 7, .025 * sin(t), -45 * cos(.65 * t)); poser(530, 215, 0, .5 + .51 * (1 - elan(t / .94)), .12 * cos(.81 * t), .14 - .014 * t);
-    let rangs = 2; while (3.6 * rangs * (rangs - 1) < s.total) rangs++; const ecart = min(92, 260 / (rangs - 1)), bloc3d = ecart / 65, rayons = Array.from({ length: rangs }, (_, i) => 439 - ecart * (rangs - 1 - i)), somme = rayons.reduce((a, b) => a + b), places = [];
+    let rangs = s.total > 14 ? 2 : 1; while (rangs > 1 && 3.6 * rangs * (rangs - 1) < s.total) rangs++; const ecart = rangs > 1 ? min(92, 260 / (rangs - 1)) : 60, bloc3d = rangs > 1 ? ecart / 65 : 2.5, rayons = Array.from({ length: rangs }, (_, i) => 439 - ecart * (rangs - 1 - i)), somme = rayons.reduce((a, b) => a + b), places = [];
     let pose = 0; rayons.forEach((r, i) => { const n = i === rangs - 1 ? s.total - pose : round(s.total * r / somme); pose += n; for (let j = 0; j < n; j++) places.push({ r, i, angle: (j + .5) * PI / n, pas: min(bloc3d, PI * r / n / 62) }); });
     places.sort((a, b) => b.angle - a.angle); places.forEach((p, i) => { p.fort = i < s.part; });
     const teintes = base => [base, melange(base, '#000000', .45), melange(base, '#ffffff', .3), melange(base, '#ffffff', .42), melange(base, '#ffffff', .72), melange(base, '#000000', .15)], fortes = teintes(vif), autres = teintes(melange(second, fond, .25)), blocs = [];
@@ -212,7 +215,7 @@
     });
     blocs.sort((a, b) => a.echelle - b.echelle); ctx.save(); ctx.translate(1000, 540); ctx.scale(.836, .836); ctx.translate(-970, -540);
     for (const b of blocs) for (const f of b.faces) { ctx.beginPath(); f.poly.forEach(p => ctx.lineTo(p.x, p.y)); ctx.closePath(); ctx.fillStyle = f.couleur; ctx.fill(); ctx.strokeStyle = voile(clair, .6); ctx.lineWidth = 1.6; ctx.stroke(); }
-    ctx.restore(); bande(0, 0, 1100, 1080, ombre(0, 0, 1100, 0, nuit, .98, .69, 0)); bloc(s, t, { place: 800, milieu: s.centre, tailles: [212, 264] });
+    ctx.restore(); bande(0, 0, 1100, 1080, ombre(0, 0, 1100, 0, nuit, .98, .69, 0)); bloc(s, t, { place: 800, milieu: s.centre, tailles: [300, 330] });
     dans(0, 0, 0, 1, () => note(s.legende || '', 1425, 890, 33, or, 'center', 0, 820), elan((t - 1.25) / .56));
   };
   types.barres = (s, t) => {
@@ -251,9 +254,9 @@
     bande(0, 430, 1920, 650, ombre(0, 430, 0, 1080, nuit, 0, .72, .96)); const mot = s.titre[0], taille = tenir(mot, 190, 1660), base = s.details?.length ? 850 : 930; repere(s.repere, 136, base - haut(mot, taille) - 28, t); frapper(mot, 116, base, taille, t - .26); dans(0, 0, 0, 1, () => note((s.details || []).join('   ·   '), 133, base + 96, 49, or, 'left', 0, 1640), elan((t - .6) / .41));
   };
   types.planete = (s, t) => {
-    const entre = elan(t / 1.53); ciel(t); bande(0, 0, 1920, 1080, voile(nuit, .55)); vol(t, 1 + 24 * (1 - entre), .87); viser(1350 - 24 * t, -.05); poser(485, -21, 0, 1.21, .1, .25); for (const r of [735, 842, 1018, 1313]) anneau(r, 0, TAU, voile(or, .4), 1.7);
+    const entre = elan(t / 1.53); ciel(t); bande(0, 0, 1920, 1080, voile(nuit, .55)); vol(t, 1 + 24 * (1 - entre), .87); viser(1350 - 24 * t, -.05); poser(565, -21, 0, 1.21, .1, .25); for (const r of [735, 842, 1018, 1313]) anneau(r, 0, TAU, voile(or, .4), 1.7);
     const o = projeter(0, 0, 0), r = 464 + 480 * (1 - entre) - t * 17; halo(o.x, o.y, r * 1.52, vif, .6); dans(o.x, o.y, .05 * t - .28, 1, () => ctx.drawImage(matieres.astre, -r, -r, 2 * r, 2 * r)); soleil(o.x - r * .76, o.y - r * .64, 90 + 38 * sin(t * 2.01));
-    bande(0, 0, 1270, 1080, ombre(0, 0, 1270, 0, nuit, 1, .64, 0)); bloc(s, t, { place: 960, milieu: s.centre, tailles: [194, 330], precision: 1.3 });
+    bande(0, 0, 1270, 1080, ombre(0, 0, 1270, 0, nuit, 1, .64, 0)); bloc(s, t, { place: 780, milieu: s.centre, tailles: [270, 330], precision: 1.3 });
   };
   types.tunnel = (s, t) => { // la traversée de toutes les images : le sommet du film
     const v = t * 5 / s.duree; ciel(v, true); vol(v * 1.88, 12 + v * 1.8, .92, -.27 * sin(v * 1.4)); camera.position.set(0, 0, 1020 - v * 1290 - 78 * v * v); camera.rotation.set(0, 0, .16 * sin(v * 1.4)); camera.updateMatrixWorld(); poser(0, 0, 0, 0, 0, 0); const cartes = film.vignettes;

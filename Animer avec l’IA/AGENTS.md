@@ -2,6 +2,8 @@
 
 Ce dossier accompagne le tutoriel n° 4 des Électrons Libres. La personne qui vous parle n’est peut-être pas développeuse. C’est vous qui lancez les commandes, installez les bibliothèques et regardez les images. Elle décide, choisit et écoute.
 
+**Si la personne veut refaire le film de vœux des Électrons Libres pour sa marque**, le moteur existe déjà : lisez cette page jusqu’à « La voix gratuite et la transcription », puis suivez [voeux/AGENTS.md](voeux/AGENTS.md).
+
 ## Manière de travailler
 
 - Répondez en français simple. Une étape à la fois, une phrase pour dire ce que vous faites, une autre pour dire ce que vous avez obtenu.

@@ -19,18 +19,18 @@ const TITAN = { fichier: join(ICI, 'matieres/titan.mp3'), duree: 120, credit: '�
 // Ce que chaque scène accepte. titre : [lignes au minimum, au maximum, signes par ligne].
 const TYPES = {
   ouverture: { duree: 6, moment: 3.5, titre: [1, 2, 20], exige: ['phrase'], permet: ['surtitre', 'soustitre'] },
-  photo: { duree: 6, moment: 3.6, titre: [1, 2, 18], details: 3, exige: ['image'], permet: ['sujet', 'cote', 'souligne', 'suite'] },
+  photo: { duree: 6, moment: 3.6, titre: [1, 2, 18], details: 3, exige: ['image'], permet: ['marge', 'sujet', 'cote', 'souligne', 'suite'] },
   ecran: { duree: 6, titre: [1, 2, 16], details: 3, exige: ['image'], permet: ['cote', 'cadre', 'souligne'] },
-  chiffre: { duree: 6, moment: 1.75, titre: [1, 1, 12], details: 3, exige: ['question'], permet: ['image', 'sujet', 'cote'] },
-  barres: { duree: 6, titre: [1, 1, 30], details: 1, exige: ['barres'], permet: ['image', 'sujet'] },
+  chiffre: { duree: 6, moment: 1.75, titre: [1, 1, 12], details: 3, exige: ['question'], permet: ['image', 'marge', 'sujet', 'cote'] },
+  barres: { duree: 6, titre: [1, 1, 30], details: 1, exige: ['barres'], permet: ['image', 'marge', 'sujet'] },
   gradins: { duree: 6, titre: [1, 2, 16], details: 2, exige: ['total', 'part', 'legende'] },
   onde: { duree: 6, moment: 1.6, titre: [1, 1, 20], details: 2, permet: ['image'] },
   face: { duree: 6, moment: 2.45, titre: [1, 1, 32], details: 1, exige: ['gauche', 'droite'], permet: ['signe', 'image'] },
-  plan: { duree: 5, titre: [1, 2, 22], details: 2, permet: ['clip', 'depuis', 'image', 'place'] },
+  plan: { duree: 5, titre: [1, 2, 22], details: 2, permet: ['clip', 'depuis', 'image', 'marge', 'place'] },
   planete: { duree: 5, titre: [1, 2, 18], details: 2 },
-  affiche: { duree: 5.5, moment: 2.2, titre: [1, 2, 24], exige: ['image'], permet: ['zoom'] },
+  affiche: { duree: 5.5, moment: 2.2, titre: [1, 2, 24], exige: ['image'], permet: ['marge', 'zoom'] },
   tunnel: { duree: 6, titre: [1, 2, 20], details: 3, permet: ['filet'] },
-  merci: { duree: 5, titre: [1, 1, 16], permet: ['clip', 'depuis', 'image'] },
+  merci: { duree: 5, titre: [1, 1, 16], permet: ['clip', 'depuis', 'image', 'marge'] },
   final: { duree: 5.5, titre: [1, 1, 22], permet: ['image'] }
 };
 const COMMUNS = ['type', 'titre', 'details', 'repere', 'mois', 'dit', 'prononce', 'source', 'duree', 'moment', 'raccord', 'ia'];
@@ -49,6 +49,10 @@ const lancer = (outil, args, options = {}) => {
 };
 const ffmpeg = (...args) => lancer('ffmpeg', ['-nostdin', '-v', 'error', '-y', ...args]);
 const sonder = (fichier, champs) => lancer('ffprobe', ['-v', 'error', '-show_entries', champs, '-of', 'json', fichier]).stdout;
+const format = fichier => { // largeur et hauteur telles qu'on les voit : un téléphone range ses photos couchées
+  if (!existsSync(fichier)) return [0, 0]; const sortie = spawnSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-read_intervals', '%+#1', '-show_entries', 'frame=width,height:frame_side_data=rotation', '-of', 'json', fichier], { encoding: 'utf8' });
+  try { const { width, height, side_data_list = [] } = JSON.parse(sortie.stdout).frames[0]; return side_data_list.some(d => Math.abs(d.rotation) === 90) ? [height, width] : [width, height]; } catch { return [0, 0]; }
+};
 const longueur = fichier => Number(JSON.parse(sonder(fichier, 'format=duration')).format.duration);
 const enParallele = (outil, args, options) => new Promise(fini => { let texte = ''; const suivi = spawn(outil, args, options); suivi.stdout.on('data', d => { texte += d; }); suivi.stderr.on('data', d => { texte += d; }); suivi.on('close', code => fini({ code, texte })); });
 function commandeHyperframes(args) {
@@ -81,6 +85,7 @@ function controler(film, dossier) {
   if (!erreurs.length) {
     if (contraste(teintes.fond, '#ffffff') < 9) erreurs.push('marque.couleurs.fond : trop clair. Prenez la couleur la plus sombre de la marque, ou assombrissez-la.');
     if (contraste(teintes.clair, teintes.fond) < 7) erreurs.push('marque.couleurs.clair : trop proche du fond. Prenez une teinte pâle.');
+    const [rouge, vert, bleu] = [1, 3, 5].map(i => parseInt(teintes.second.slice(i, i + 2), 16)); if (rouge > bleu * 1.6 && vert > rouge * .3 && rouge > 90) avis.push('marque.couleurs.second : un orange ou un jaune devient brun dans les lueurs du décor. Prenez un bleu, un violet, un rouge ou un vert.');
     if (contraste(teintes.accent, teintes.fond) < 2.2) avis.push('marque.couleurs.accent : peu visible sur le fond ; le moteur l’éclaircira dans les titres.');
   }
   if (marque.logo) fichier(marque.logo, 'marque.logo'); for (const nom of ['titre', 'texte']) if (marque.polices?.[nom]) fichier(marque.polices[nom], `marque.polices.${nom}`);
@@ -99,20 +104,23 @@ function controler(film, dossier) {
     titres(s.titre, s.type === 'plan' && s.place !== 'gauche' ? [1, 1, 24] : regle.titre, 'titre'); if (s.question) titres(s.question, [1, 2, 20], 'question');
     if (s.zoom) { titres(s.zoom.titre, [1, 2, 14], 'zoom.titre'); if (s.zoom.point?.length !== 2) erreurs.push(`${ou}, zoom.point : deux nombres entre 0 et 1, [horizontal, vertical].`); }
     const details = liste(s.details); if (details.length > (regle.details || 0)) erreurs.push(`${ou} : ${regle.details || 0} ligne(s) de détails au plus.`); for (const mot of details) if (mot.length > 48) erreurs.push(`${ou} : le détail « ${mot} » dépasse 48 signes.`);
-    for (const [bloc, nom] of [[s, ''], [s.suite, 'suite, ']]) { if (!bloc) continue; if (bloc.image) fichier(bloc.image, `${ou}, ${nom}image`); if (bloc.sujet && !(bloc.sujet.length === 2 && bloc.sujet.every(v => v >= 0 && v <= 1))) erreurs.push(`${ou}, ${nom}sujet : deux nombres entre 0 et 1.`);
-      if (bloc.sujet && !['barres'].includes(s.type) && (bloc.cote === 'droite' ? bloc.sujet[0] > .68 : bloc.sujet[0] < .32)) avis.push(`${ou} : le sujet de l’image est sous le texte. Essayez "cote": "${bloc.cote === 'droite' ? 'gauche' : 'droite'}".`); }
+    for (const [bloc, nom] of [[s, ''], [s.suite, 'suite, ']]) { if (!bloc) continue; let haute = false; if (bloc.image) { fichier(bloc.image, `${ou}, ${nom}image`); const [l, h] = format(isAbsolute(bloc.image) ? bloc.image : join(dossier, bloc.image)); haute = l < h * 1.25; if (haute && ['plan', 'affiche', 'merci', 'final'].includes(s.type)) avis.push(`${ou} : image en hauteur, elle sera rognée. Elle tient entière dans une scène photo ou chiffre.`); if (l && Math.min(l, h * 1.4) < 900 && !bloc.marge && s.type !== 'ecran') avis.push(`${ou}, ${nom}image : ${l} × ${h} pixels, elle sera floue. Prenez-en une plus grande, ou ajoutez "marge": 0.2.`); }
+      if (bloc.sujet && !(bloc.sujet.length === 2 && bloc.sujet.every(v => v >= 0 && v <= 1))) erreurs.push(`${ou}, ${nom}sujet : deux nombres entre 0 et 1.`);
+      if (bloc.sujet && !haute && !['barres'].includes(s.type) && (bloc.cote === 'droite' ? bloc.sujet[0] > .68 : bloc.sujet[0] < .32)) avis.push(`${ou} : le sujet de l’image est sous le texte. Essayez "cote": "${bloc.cote === 'droite' ? 'gauche' : 'droite'}".`); }
     if (s.suite) { titres(s.suite.titre, [1, 2, 18], 'suite.titre'); if (!s.suite.image) erreurs.push(`${ou}, suite : il manque l’image.`); }
     if (s.clip) fichier(s.clip, `${ou}, clip`); if (['plan'].includes(s.type) && !s.clip && !s.image) erreurs.push(`${ou} : donnez un « clip », ou à défaut une « image ».`);
     if (s.type === 'barres' && !(Array.isArray(s.barres) && s.barres.length > 1 && s.barres.length < 5 && s.barres.every(b => b.nom && Number.isFinite(b.valeur)))) erreurs.push(`${ou} : deux à quatre barres, avec « nom » et « valeur ».`);
     if (s.type === 'gradins' && !(Number.isInteger(s.total) && s.total >= 6 && s.total <= 220 && s.part >= 0 && s.part <= s.total)) erreurs.push(`${ou} : « total » entre 6 et 220 blocs, « part » le nombre de blocs allumés.`);
     if (s.type === 'face') for (const nom of ['gauche', 'droite']) if (!s[nom]?.nom || !s[nom]?.texte) erreurs.push(`${ou} : « ${nom} » contient « nom » et « texte ».`);
     for (const [cle, choix] of [['cote', ['gauche', 'droite']], ['cadre', ['fenetre', 'telephone']], ['raccord', ['volet', 'eclair']], ['place', ['bas', 'gauche']]]) for (const bloc of [s, s.suite, s.zoom]) if (bloc?.[cle] !== undefined && !choix.includes(bloc[cle])) erreurs.push(`${ou} : « ${cle} » vaut ${choix.join(' ou ')}.`);
+    for (const bloc of [s, s.suite]) if (bloc?.marge !== undefined && !(bloc.marge > 0 && bloc.marge < .4)) erreurs.push(`${ou}, marge : un nombre entre 0,05 et 0,35 ; il écarte l’image des bords.`);
     if (s.mois !== undefined && !(s.mois >= 1 && s.mois <= 12)) erreurs.push(`${ou} : « mois » va de 1 à 12.`);
     if (!s.source && !['ouverture', 'merci', 'final'].includes(s.type)) erreurs.push(`${ou} : il manque « source », l’adresse ou le document qui prouve ce que dit la scène.`);
     if (s.clip && s.ia === undefined) erreurs.push(`${ou} : précisez « ia » : true si le plan vient d’un générateur, false s’il a été filmé.`);
     if (liste(s.dit).length > (regle.moment ? 2 : 1)) erreurs.push(`${ou} : ${regle.moment ? 'deux phrases' : 'une phrase'} au plus dans « dit ».`); if (s.prononce && liste(s.prononce).length !== liste(s.dit).length) erreurs.push(`${ou} : « prononce » suit le même découpage que « dit ».`);
     if (i && s.type === scenes[i - 1].type && !(s.type === 'photo' && s.cote !== scenes[i - 1].cote)) avis.push(`${ou} : même composition que la scène précédente. Changez de type, ou de côté.`);
   });
+  const reste = dossier === join(ICI, 'exemple') ? [] : scenes.flatMap((s, i) => [s.image, s.suite?.image, s.clip].some(nom => typeof nom === 'string' && /(^|\/)exemple\//.test(nom)) ? [i + 1] : []); if (reste.length) avis.push(`Scène(s) ${reste.join(', ')} : encore une image du film d’exemple.`);
   if (scenes.length && !scenes.some(s => ['tunnel', 'planete', 'gradins', 'ecran'].includes(s.type))) avis.push('Aucune scène en volume : ajoutez un tunnel, des gradins ou un écran.');
   return { erreurs, avis };
 }
@@ -159,14 +167,18 @@ function preparer(film, dossier) {
   const page = join(dossier, 'page'), medias = join(page, 'medias'), actifs = join(page, 'assets'), plan = caler(film, dossier), garde = new Set(), chemin = nom => isAbsolute(nom) ? nom : join(dossier, nom);
   mkdirSync(medias, { recursive: true }); mkdirSync(actifs, { recursive: true });
   const ranger = (nom, suffixe, recette, cle = '') => { const source = chemin(nom), { mtimeMs, size } = statSync(source), sortie = `${createHash('sha256').update(source + mtimeMs + size + cle).digest('hex').slice(0, 10)}${suffixe}`, cible = join(medias, sortie); if (!existsSync(cible)) recette(source, cible); garde.add(sortie); return `medias/${sortie}`; };
-  const image = (nom, ecran) => ecran ? ranger(nom, '.png', (a, b) => ffmpeg('-i', a, '-vf', "crop=iw:'min(ih,iw*4)':0:0,scale='min(1800,iw)':-1:flags=lanczos", '-frames:v', '1', b), 'ecran')
-    : ranger(nom, '.jpg', (a, b) => ffmpeg('-f', 'lavfi', '-i', `color=${film.marque.couleurs.fond.replace('#', '0x')}:s=16x16`, '-i', a, '-filter_complex', "[1]scale='min(2560,iw)':-1:flags=lanczos,format=rgba[i];[0][i]scale2ref[f][i2];[f][i2]overlay=format=auto,format=yuvj444p", '-frames:v', '1', '-q:v', '2', b), film.marque.couleurs.fond);
+  const teinte = film.marque.couleurs.fond.replace('#', '0x');
+  const image = (nom, ecran, marge) => marge ? ranger(nom, '.jpg', (a, b) => { // une petite image posée sur le fond de la marque, bords fondus
+    const place = (1 - 2 * marge).toFixed(3), bord = "min(min(X,W-1-X)/W,min(Y,H-1-Y)/H)/.07";
+    ffmpeg('-f', 'lavfi', '-i', `color=${teinte}:s=1920x1080`, '-i', a, '-filter_complex', `[1]scale=1920*${place}:1080*${place}:force_original_aspect_ratio=decrease:flags=lanczos,format=rgba,geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='alpha(X,Y)*clip(${bord},0,1)'[i];[0][i]overlay=(W-w)/2:(H-h)/2:format=auto,format=yuvj444p`, '-frames:v', '1', '-q:v', '2', b);
+  }, `marge-${marge}-${teinte}`) : ecran ? ranger(nom, '.png', (a, b) => ffmpeg('-i', a, '-vf', "crop=iw:'min(ih,iw*4)':0:0,scale='min(1800,iw)':-1:flags=lanczos", '-frames:v', '1', b), 'ecran')
+    : ranger(nom, '.jpg', (a, b) => ffmpeg('-f', 'lavfi', '-i', `color=${teinte}:s=16x16`, '-i', a, '-filter_complex', "[1]scale='min(2560,iw)':-1:flags=lanczos,format=rgba[i];[0][i]scale2ref[f][i2];[f][i2]overlay=format=auto,format=yuvj444p", '-frames:v', '1', '-q:v', '2', b), film.marque.couleurs.fond);
   const clips = []; let derniere = '';
   const scenes = plan.scenes.map((s, i) => {
     const scene = { ...s, titre: liste(s.titre), details: liste(s.details), sujet: s.sujet || [.5, .42], centre: s.mois ? 500 : 540, raccord: s.raccord || (['plan', 'merci', 'final', 'tunnel', 'planete'].includes(s.type) || i % 2 ? 'eclair' : 'volet') };
-    if (s.question) scene.question = liste(s.question); if (s.image) scene.image = image(s.image, s.type === 'ecran'); if (s.zoom) scene.zoom = { ...s.zoom, titre: liste(s.zoom.titre) };
+    if (s.question) scene.question = liste(s.question); if (s.image) scene.image = image(s.image, s.type === 'ecran', s.marge); if (s.zoom) scene.zoom = { ...s.zoom, titre: liste(s.zoom.titre) };
     if (s.type === 'ouverture') Object.assign(scene, { surtitre: s.surtitre ?? film.marque.nom.toUpperCase(), soustitre: s.soustitre ?? TEXTES[film.langue || 'fr'].soustitre });
-    if (s.suite) scene.suite = { ...s.suite, titre: liste(s.suite.titre), details: liste(s.suite.details), sujet: s.suite.sujet || [.5, .42], image: image(s.suite.image) };
+    if (s.suite) scene.suite = { ...s.suite, titre: liste(s.suite.titre), details: liste(s.suite.details), sujet: s.suite.sujet || [.5, .42], image: image(s.suite.image, false, s.suite.marge) };
     if (s.clip) {
       const brut = longueur(chemin(s.clip)) - (s.depuis || 0), voulu = s.duree + .2, etire = Math.max(1, voulu / brut); if (etire > 1.4) arreter(`scène ${i + 1} : le clip dure ${brut.toFixed(1)} s pour une scène de ${s.duree} s. Raccourcissez la phrase, ou donnez un plan plus long.`);
       scene.clip = ranger(s.clip, '.mp4', (a, b) => ffmpeg('-ss', String(s.depuis || 0), '-i', a, '-vf', `setpts=${etire}*(PTS-STARTPTS),scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080,fps=30`, '-t', String(voulu), '-an', '-c:v', 'libx264', '-crf', '15', '-g', '15', '-pix_fmt', 'yuv420p', b), `${s.duree}-${s.depuis || 0}`);
@@ -238,8 +250,8 @@ const dossier = resolve(process.env.INIT_CWD || process.cwd(), cible);
 const actions = {
   nouveau() {
     if (existsSync(join(dossier, 'film.json'))) arreter(`${cible} contient déjà un film. Choisissez un autre nom.`); for (const nom of ['images', 'plans', 'son', 'rendus']) mkdirSync(join(dossier, nom), { recursive: true });
-    const film = lire(join(ICI, 'exemple')), copier = (bloc, cle, ou) => { if (bloc?.[cle]) { const nom = basename(bloc[cle]); copyFileSync(join(ICI, 'exemple', bloc[cle]), join(dossier, ou, nom)); bloc[cle] = `${ou}/${nom}`; } };
-    for (const s of film.scenes) { copier(s, 'image', 'images'); copier(s.suite, 'image', 'images'); copier(s, 'clip', 'plans'); } writeFileSync(join(dossier, 'film.json'), JSON.stringify(film, null, 2)); console.log(`${dossier} est prêt. Il contient le film d’exemple : remplacez tout dans film.json.`);
+    const film = lire(join(ICI, 'exemple')), relier = (bloc, cle) => { if (bloc?.[cle]) bloc[cle] = relative(dossier, join(ICI, 'exemple', bloc[cle])).replaceAll('\\', '/'); }; // les images de l'exemple restent où elles sont : votre dossier commence vide
+    for (const s of film.scenes) { relier(s, 'image'); relier(s.suite, 'image'); relier(s, 'clip'); } writeFileSync(join(dossier, 'film.json'), JSON.stringify(film, null, 2)); console.log(`${dossier} est prêt. Il contient le film d’exemple : remplacez tout dans film.json.`);
   },
   marque() {
     if (!/^https?:\/\//.test(option || '')) arreter('Donnez l’adresse du site : npm run voeux -- marque mes-voeux https://exemple.fr'); const site = join(dossier, 'site'); mkdirSync(dossier, { recursive: true }); if (existsSync(site)) renameSync(site, `${site}-${Date.now()}`);

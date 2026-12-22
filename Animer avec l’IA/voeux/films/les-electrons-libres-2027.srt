@@ -1,0 +1,125 @@
+1
+00:00:00,480 --> 00:00:03,540
+En 2026, on a vérifié les chiffres des
+politiques.
+
+2
+00:00:04,030 --> 00:00:05,610
+Et les nôtres aussi.
+
+3
+00:00:06,240 --> 00:00:08,690
+En janvier, on ouvrait le dossier des
+municipales.
+
+4
+00:00:08,730 --> 00:00:10,640
+Transports, logement…
+
+5
+00:00:11,290 --> 00:00:14,320
+En mars, vous testiez les alliances dans
+votre commune.
+
+6
+00:00:14,610 --> 00:00:16,630
+Combien de sièges au second tour ?
+
+7
+00:00:17,160 --> 00:00:19,920
+Le 27 mai, on vous présentait Céleste.
+
+8
+00:00:20,180 --> 00:00:23,740
+Sur X, interpellez-la sur un chiffre. Elle
+cherche ses sources.
+
+9
+00:00:24,130 --> 00:00:27,880
+En juillet, notre livre Naturellement
+chimique explorait votre quotidien.
+
+10
+00:00:28,020 --> 00:00:30,800
+De la mousse du savon à l’arôme du café !
+
+11
+00:00:31,220 --> 00:00:33,960
+À la rentrée, mauvaise surprise en
+lecture.
+
+12
+00:00:34,080 --> 00:00:36,730
+La France perd 18 points en trois ans.
+
+13
+00:00:37,090 --> 00:00:40,780
+En octobre, Électrocheck vérifie son
+premier débat en direct.
+
+14
+00:00:40,930 --> 00:00:42,810
+31 fiches publiées !
+
+15
+00:00:43,040 --> 00:00:45,210
+Le lendemain, on corrigeait notre copie.
+
+16
+00:00:45,280 --> 00:00:48,860
+Notre outil avait confondu aide cumulée et
+aide actuelle.
+
+17
+00:00:49,120 --> 00:00:51,250
+Et l’eau pour refroidir les serveurs ?
+
+18
+00:00:51,350 --> 00:00:54,860
+Deux millièmes de millilitre par requête,
+selon OpenAI.
+
+19
+00:00:55,330 --> 00:00:59,680
+Dans l’Électroscope, l’IA aide à concevoir
+un vaccin contre la grippe aviaire.
+
+20
+00:01:00,450 --> 00:01:03,630
+Elle aide aussi à repérer une probable
+planète naine.
+
+21
+00:01:04,680 --> 00:01:08,480
+Et à Cadarache, un plasma tient 39 minutes
+!
+
+22
+00:01:09,340 --> 00:01:11,980
+Céleste vous répond désormais avec Mistral
+5 Flash,
+
+23
+00:01:12,020 --> 00:01:14,750
+champion français des modèles à poids
+ouverts.
+
+24
+00:01:15,140 --> 00:01:16,860
+Et dans notre conte de Noël ?
+
+25
+00:01:16,940 --> 00:01:19,900
+Mathieu apporte au réveillon son bulletin
+de salaire !
+
+26
+00:01:20,800 --> 00:01:24,670
+Merci de nous lire, de nous contredire, de
+nous faire progresser.
+
+27
+00:01:25,220 --> 00:01:29,550
+Les Électrons Libres vous souhaitent une
+très belle année 2027 !
+
