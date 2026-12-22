@@ -1,0 +1,149 @@
+{
+  "marque": {
+    "nom": "Le Bal des Lampions",
+    "adresse": "Samedi 19 juin, 20 heures",
+    "logo": "",
+    "couleurs": { "fond": "#101B3B", "accent": "#FF9F1C", "clair": "#FFE2A8", "second": "#C1121F" },
+    "polices": { "titre": "", "texte": "" }
+  },
+  "annee": 2026,
+  "langue": "fr",
+  "voix": {
+    "moteur": "gratuite"
+  },
+  "musique": {},
+  "scenes": [
+    {
+      "type": "ouverture",
+      "phrase": "CETTE ANNÉE, ON A PERDU LE COURANT",
+      "titre": ["MAIS PAS", "LE RYTHME"],
+      "dit": ["Au Bal des Lampions, deux mille vingt-six a commencé sans bruit.", "On a perdu le courant. Mais pas le rythme !"]
+    },
+    {
+      "type": "photo",
+      "mois": 3,
+      "repere": "14 MARS   /   LE CHANTIER",
+      "titre": ["ON REPEINT", "LA HALLE"],
+      "details": ["Neuf bénévoles, quarante pots"],
+      "image": "../../exemple/images/halle.jpg",
+      "sujet": [0.55, 0.45],
+      "dit": "En mars, on repeignait la halle. Neuf bénévoles, et beaucoup de peinture sur les chaussures.",
+      "source": "Exemple inventé"
+    },
+    {
+      "type": "ecran",
+      "mois": 5,
+      "cote": "droite",
+      "repere": "2 MAI   /   BILLETTERIE",
+      "titre": ["PREMIERS", "BILLETS"],
+      "details": ["Gratuit avant 12 ans"],
+      "image": "billetterie.jpg",
+      "dit": "En mai, la billetterie ouvrait. Et vous étiez déjà nombreux au rendez-vous.",
+      "source": "Exemple inventé"
+    },
+    {
+      "type": "photo",
+      "mois": 6,
+      "repere": "20 JUIN   /   LE BAL",
+      "titre": ["LA PLUS JEUNE", "4 ANS"],
+      "image": "../../exemple/images/danseuses.jpg",
+      "sujet": [0.3, 0.4],
+      "dit": ["Le vingt juin, la plus jeune danseuse avait quatre ans.", "La plus âgée, quatre-vingt-onze."],
+      "source": "exemple/notes.md, cahier du bal",
+      "cote": "droite",
+      "suite": {
+        "repere": "20 JUIN   /   LE MÊME SOIR",
+        "titre": ["LA PLUS ÂGÉE", "91 ANS"],
+        "details": ["Elles ont dansé ensemble"],
+        "image": "../../exemple/images/danseuses.jpg",
+        "sujet": [0.72, 0.4]
+      }
+    },
+    {
+      "type": "chiffre",
+      "mois": 6,
+      "cote": "droite",
+      "repere": "20 JUIN   /   TICKETS",
+      "question": ["COMBIEN", "DE DANSEURS ?"],
+      "titre": "312",
+      "details": ["Sous une seule halle", "Tickets d’entrée"],
+      "image": "../../exemple/images/piste.jpg",
+      "sujet": [0.4, 0.5],
+      "dit": "Combien étiez-vous sur la piste ? Trois cent douze !",
+      "source": "exemple/notes.md, tickets d’entrée"
+    },
+    {
+      "type": "affiche",
+      "repere": "22 H 10",
+      "titre": ["PLUS DE COURANT", "SUR TOUTE LA PLACE"],
+      "image": "../../exemple/images/panne.jpg",
+      "dit": "Et puis l’orage. À vingt-deux heures dix, plus une lumière.",
+      "source": "exemple/notes.md, cahier du bal"
+    },
+    {
+      "type": "plan",
+      "clip": "../../exemple/rushes/firmin-nuit.mp4",
+      "ia": true,
+      "repere": "22 H 11   /   DANS LE NOIR",
+      "titre": "FIRMIN CONTINUE",
+      "details": ["Un accordéon ne se branche pas"],
+      "dit": "Firmin, lui, n’a rien remarqué. Un accordéon, ça ne se branche pas.",
+      "source": "exemple/notes.md, cahier du bal"
+    },
+    {
+      "type": "gradins",
+      "repere": "ONZE MINUTES PLUS TARD",
+      "titre": ["200", "LAMPIONS"],
+      "details": ["Allumés à la main"],
+      "total": 200,
+      "part": 200,
+      "legende": "Un bloc, un lampion",
+      "dit": "Onze minutes plus tard, deux cents lampions brillaient, allumés à la main.",
+      "source": "exemple/notes.md, cahier du bal"
+    },
+    {
+      "type": "plan",
+      "clip": "../../exemple/rushes/danse.mp4",
+      "ia": true,
+      "repere": "JUSQU’AU BOUT DE LA NUIT",
+      "titre": "PERSONNE N’EST PARTI",
+      "dit": "Et personne n’est parti.",
+      "source": "exemple/notes.md, cahier du bal"
+    },
+    {
+      "type": "barres",
+      "repere": "TROIS ÉTÉS",
+      "titre": "LA PISTE SE REMPLIT",
+      "details": ["Danseurs par bal"],
+      "barres": [
+        { "nom": "Bal 2024", "valeur": 188 },
+        { "nom": "Bal 2025", "valeur": 241 },
+        { "nom": "Bal 2026", "valeur": 312, "fort": true }
+      ],
+      "image": "../../exemple/images/souliers.jpg",
+      "dit": "En trois étés, la piste s’est bien remplie. Il va falloir pousser les tables.",
+      "source": "Exemple inventé"
+    },
+    {
+      "type": "tunnel",
+      "repere": "RENDEZ-VOUS",
+      "titre": ["LE BAL", "REVIENT"],
+      "filet": "Place du Marronnier",
+      "details": ["Samedi 19 juin 2027", "Entrée : 6 euros"],
+      "dit": "Et le bal revient ! Samedi dix-neuf juin, sous la même halle.",
+      "source": "exemple/notes.md, affiche 2027"
+    },
+    {
+      "type": "merci",
+      "image": "../../exemple/images/reverence.jpg",
+      "titre": "MERCI !",
+      "dit": "Merci d’avoir dansé, chanté, et tenu les lampions."
+    },
+    {
+      "type": "final",
+      "titre": "BONNE ANNÉE",
+      "image": "../../exemple/images/halle-lampions.jpg",
+      "dit": "Le Bal des Lampions vous souhaite une très belle année deux mille vingt-sept !"
+    }
+  ]
+}

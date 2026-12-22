@@ -14,3 +14,9 @@ cles/
 !exemple/**/*.mp4
 !exemple/**/*.mp3
 png-*/
+!voeux/matieres/titan.mp3
+!voeux/films/*.mp4
+voeux/exemple/page/
+voeux/exemple/rendus/
+voeux/exemple/son/
+mes-voeux/
