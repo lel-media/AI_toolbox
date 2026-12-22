@@ -1,6 +1,6 @@
 # Nos vraies consignes
 
-Le [tutoriel](README.md) donne des messages prêts à copier. Voici ceux qui ont servi à fabriquer les vœux 2027 des Électrons Libres : ce que nous avons demandé à l’agent, puis ce qui a été envoyé à Grok et à ElevenLabs. Prenez-les comme des modèles, pas comme des formules.
+Le [tutoriel](README.md) donne des messages prêts à copier. Voici ceux qui ont servi à fabriquer les vœux 2027 des Électrons Libres : ce que nous avons demandé à l’agent, puis ce qui a été envoyé à Grok et à ElevenLabs. À la fin, [toutes les consignes du film d’exemple](#les-consignes-du-film-dexemple). Prenez-les comme des modèles, pas comme des formules.
 
 ## Ce que nous avons demandé à l’agent
 
@@ -80,32 +80,89 @@ Antoine, Eleven v4, langue française. Sur la rétrospective, deux répliques on
 >
 > Et dans notre conte de Noël ? Mathieu apporte au réveillon son bulletin de salaire !
 
-## Les images et les plans du film d’exemple
+## Les consignes du film d’exemple
 
-Pour les [Vélos du Canal](exemple/notes.md), l’agent a écrit ses consignes lui-même et créé dix images avec l’abonnement ChatGPT, à une vingtaine de secondes l’une. Elles se trouvent dans [exemple/images](exemple/images). Aucune n’est une photographie : les lieux et les personnes n’existent pas.
+Pour [Le Bal des Lampions](exemple/notes.md), l’agent a écrit lui-même toutes ses consignes d’image, à partir des messages du tutoriel. Les voici, telles qu’il les a envoyées au générateur de Codex. Aucune image n’est une photographie : le village et ses habitants n’existent pas.
 
-La méthode tient en deux temps. Une première image fixe la lumière :
+### Le personnage : un portrait, puis sa planche
 
-> 16:9 horizontal full bleed cinematic photograph, French canal bicycle cooperative, deep midnight navy shadows, honey yellow highlights, ivory glints, subtle authentic 35mm film grain, emotional documentary realism. No text letters logos watermarks or borders. Reference establishing shot. Inside a converted timber boathouse bicycle repair workshop at dawn. 28mm lens, low angle. At right an open arch frames a misty canal, towpath and poplars in golden backlight, clear streak of sunlight on wet wooden floor, dust floating. One beautifully authentic vintage city bike in side profile leaning on a workbench at right, cropped hanging spoked wheel high overhead. Left third quiet dark textured timber wall in shadow reserved for later title. No people.
+Trois portraits ont été proposés, avec le même cadrage, la même lumière et les mêmes vêtements. Seuls changent la silhouette et le visage. Voici celui que nous avons choisi :
 
-Les suivantes la reçoivent en modèle, avec cette phrase, puis la description du nouveau plan :
+> Portrait carré unique de Firmin, accordéoniste imaginaire de 68 ans sans ressemblance avec une célébrité. Très long et mince, cou élancé, visage étroit en lame de couteau, long nez aquilin, peau ocre, menton pointu rasé de près, petites lunettes rondes en laiton, cheveux gris argent en haute vague coiffée de travers. Photo de studio d'une vraie marionnette artisanale de cinéma en volume, bois sculpté peint mat aux coups de pinceau visibles, laine cardée, feutre cousu main, humour tendre. Yeux rieurs, air très sérieux. Face caméra, centré, à hauteur des yeux, objectif 70 mm, cadrage carré de la taille au sommet de la tête, 7% de marge au dessus, tête entière dans la moitié supérieure, coudes écartés, penché légèrement sur son accordéon rouge #C1121F à soufflet plissé et clavier crème à gauche de l'image, boutons à droite, dans le tiers inférieur. Chemise crème #FFF3DC, gilet de feutre bleu nuit #101B3B, larges bretelles en cuir brun, foulard orange #FF9F1C noué derrière le cou. Fond uni gris beige clair, grande lumière douce à 45° en haut à gauche, remplissage à droite, sans ombre dure. Aucun texte, logo ou cadre.
 
-> New still from same film. Match reference color science, golden directional light, grain and atmosphere only. New composition: 85mm intimate close up in a dark dusty old barn. Antique weathered brown leather bicycle saddle with rivets in sharp detail right foreground on its seatpost, a hint of curved chrome handlebars further back in creamy soft focus. Rest of bicycle hidden below frame. Golden shaft through slats, dust. Deep navy negative space left. No people.
+La planche a reçu ce portrait en modèle :
 
-« Deep navy negative space left » est la partie utile à retenir : elle garde une zone sombre et vide pour le titre.
+> Une seule planche de référence panoramique 16:9 horizontale sans aucun texte ni bordure. Photographier la marionnette EXACTE du portrait joint. Fond uniforme gris beige neutre, même lumière diffuse égale sans ombres dures. Deux rangées. Sur les deux tiers supérieurs QUATRE vues EN PIED séparées à même échelle, cheveux et chaussures entiers, de gauche à droite face, trois quarts nez vers la droite de l'image, profil strict nez vers la droite de l'image, dos strict. Pantalon bleu nuit étroit et chaussures marron. Même accordéon rouge à filets or tenu devant le ventre dans chaque vue, main droite du musicien sur clavier piano crème et noir (gauche de l'image en face, côté visible au profil regardant à droite), main gauche sur boutons crème de l'autre côté. Dos: uniquement les deux bretelles cuir brun croisées en X sur gilet marine, instrument caché devant lui. En bas aligner quatre gros plans tête entière de face avec cou et épaules : concentré, ravi, surpris, malicieux. Fidélité absolue: très long visage de bois sculpté mince sans barbe, nez long, lunettes rondes laiton basses, mèche de laine grise en vague volumineuse sur sa droite anatomique, sourcils gris, chemise crème, gilet bleu nuit, deux bretelles brunes boucles laiton, foulard orange toujours noué côté droit du personnage (pans à gauche de l’image de face, à droite vu de dos). Même matière artisanale que la référence.
 
-Trois de ces images ont ensuite été animées par Grok Imagine, cinq secondes chacune. Les vidéos sont dans [exemple/rushes](exemple/rushes). Leurs consignes décrivent un mouvement de caméra, un geste, puis ce qui ne doit pas changer :
+Remarquez la proportion : trois lignes disent ce qu’on veut voir, tout le reste dit ce qui ne doit pas changer. L’agent a pourtant refusé le résultat, à cause du clavier. Il a rendu la même consigne, en joignant aussi l’essai raté et en ajoutant :
 
-**nuit**
+> Correction du premier essai joint en deuxième référence. Garde sa composition et les expressions mais reproduis fidèlement le clavier du premier portrait sur chaque vue visible : les touches noires en groupes de DEUX, puis TROIS, puis DEUX de haut en bas, jamais une ligne régulière. Même neuf plis rouges et trois colonnes de boutons ivoire. Garde les boucles laiton et foulard orange, coupe de cheveux et le long menton du portrait original.
 
-> Cinematic tracking shot at night. The camera glides forward behind the cyclist along the towpath, low and steady, slowly catching up. The legs pedal naturally, the coat flutters, both wheels turn, the warm headlight beam sweeps through drifting mist and golden reflections ripple on the canal. Keep the bicycle geometry rigid and correct. One unbroken shot, no cuts, no text, no other person.
+### Le décor, vide, puis ses variantes
 
-**atelier**
+> Décor de cinéma miniature artisanal photographié en très grand plan d'ensemble horizontal 16:9, objectif 28 mm. Place du Marronnier d'un village français la nuit en juin. STRICTEMENT DÉSERT sans personnages, sans silhouettes, sans animaux, sans véhicule, sans texte. Référence jointe uniquement pour les matières de marionnettes et couleurs, exclure le personnage et son instrument. Une magnifique halle de bal traditionnelle ouverte de tous côtés aux poteaux en bois sculpté peint rouge sombre #C1121F, charpente à fermes triangulaires apparentes et toiture d'ardoises bleu nuit, parquet de miel vide lumineux surélevé d'une marche, entourée de pavés artisanaux irréguliers. Vue depuis le seuil de la place, légère perspective diagonale, la halle remplit les deux tiers droits et on voit son toit, au premier plan gauche un grand marronnier feuillu de feutre découpé encadre l'image, petites maisons aux volets colorés en arrière-plan. Ciel profond #101B3B. Des guirlandes d'ampoules électriques nues crème #FFF3DC donnent une lumière chaude #FF9F1C sous les poutres. Pas encore de lampions en papier. Belle profondeur, premier plan tactile flou, architecture nette, coups de pinceau visibles, féerie d'un film en volume fait à la main.
 
-> Intimate macro shot, almost still. The hand holding the spoke key makes one slow, tiny quarter turn on the same spoke and stays in contact with it. The other hand keeps holding the rim. The wheel does not move: the rim stays one perfect unbroken circle, every spoke stays straight and attached. A bright golden reflection slowly travels along the metal rim, dust floats in the lamp beam. Very slow camera push-in towards the hands. Realistic hands with five fingers. One unbroken shot, no cuts, no text.
+La version de l’orage est partie de cette image, pas d’une nouvelle description :
 
-C’est la deuxième tentative. Dans la première, la roue devait tourner : la jante s’est cassée au bout de deux secondes. Demandez un seul petit geste et dites ce qui doit rester immobile.
+> Reproduire le décor joint exactement même cadrage même charpente mêmes maisons, mais panne électrique générale en pleine nuit d'orage : éteindre absolument toutes les ampoules et fenêtres. Faible clair de lune bleu nuit sur les arêtes du toit et reflets sur le pavé mouillé, bois rouge assombri, sans éclair, personne ni texte.
 
-**aube**
+### Une scène
 
-> Majestic aerial shot. The camera flies forward low along the straight canal, then rises as the sun climbs over the horizon and its light floods the mist with gold. The line of cyclists keeps riding steadily towards the light, wheels turning. Strong parallax on the bank and the reeds, deep midnight blue sky becoming warm. One continuous shot, no cuts, no text, no new objects.
+Trois modèles joints : la planche de Firmin, la halle, la halle dans l’orage. La première partie est identique pour toutes les images où il apparaît ; seule la fin, à partir de « Portrait rapproché », décrit le plan.
+
+> Identité immuable du seul Firmin de la planche : même long visage de bois sans barbe, grande vague grise en laine, lunettes rondes laiton basses, foulard orange noué à sa droite, gilet bleu nuit chemise crème, deux larges bretelles cuir brun à boucles, coudes écartés en losange. Même accordéon rouge à filets or, soufflet plissé, main droite du musicien sur clavier piano ivoire et noir à GAUCHE de l’image, main gauche aux boutons à droite. Mains anatomiquement justes. Conserver la halle rouge sculptée de référence et le style cinéma d’animation en volume, marionnettes de bois peint aux habits cousus en feutre, laine, matières tactiles, bleu nuit et or, profondeur cinématographique. Une seule photo de film plein cadre paysage 16:9 horizontal, de nuit, sans texte, sans chiffre ni logo ni bordure. Portrait rapproché intense de face au 70 mm. Firmin occupe la moitié droite avec toute sa coiffure dans le cadre. Ses yeux sérieux regardent par dessus ses lunettes en jouant. Panne totale, ambiance bleu nuit sous la halle, fin contrejour lunaire sur ses cheveux et premier reflet orange hors champ sur le vernis rouge et son visage. Haut du soufflet et des touches visibles en bas. Moitié gauche très floue, sombre, libre pour le titre. IMPÉRATIF: pas de guirlande visible ni de fenêtre, fond bleu nuit totalement éteint. Un peu de marge au dessus des cheveux. Regard calme impassible, sourcils détendus. Reculer pour voir les deux coudes et les mains complètes.
+
+La phrase qui commence par « IMPÉRATIF » a été ajoutée au deuxième essai. Dans le premier, une guirlande et une fenêtre restaient allumées pendant la panne.
+
+### Les deux plans filmés
+
+Grok Imagine Video 1.5, cinq secondes, 720p. La danse est passée au premier essai, Firmin au deuxième. Première image : celle de la scène. Modèle joint : la planche des personnages. Les vidéos sont dans [exemple/rushes](exemple/rushes).
+
+**La danse**
+
+> Camera — Start on the supplied first frame. Glide in a small, smooth arc opposite the dancers’ turn, keeping both figures in full view and their joined hands near the centre.
+>
+> One gesture — The little girl and the elderly woman make one gentle quarter-turn together around their joined hands. Each keeps her free hand on the same fold of her own skirt.
+>
+> Keep unchanged — The girl stays on screen left and the woman on screen right. Preserve their gaze towards each other, faces, height difference, hairstyles, clothes and shoes. Keep the same hand contact and natural fingers throughout. Preserve the carved wood, felt and wool, warm bulbs, red timber hall and softly blurred background dancers. Use the reference sheet only for character appearance.
+>
+> One continuous five-second shot, horizontal 16:9. No cuts, added gestures, text, logos, speech, music or sound.
+
+**Firmin dans le noir, premier essai**
+
+> Camera — Start on the supplied first frame. Slowly move straight towards Firmin’s eyes, just enough to draw closer while keeping his hair, elbows, both hands and both ends of the accordion in frame. Keep the dark space on screen left.
+>
+> One gesture — Firmin plays alone in the dark. In one slow, steady squeeze, his left arm draws the button end on screen right slightly inwards, gently compressing the red bellows. His right hand stays on the piano keys on screen left. No reopening.
+>
+> Keep unchanged — Keep his gaze steady and his mouth closed. Preserve his long carved face, silver wool wave, low round brass glasses, orange scarf, cream shirt, navy waistcoat, brown leather straps and outward elbows. Keep fingers naturally placed, keys and buttons rigid and on their original sides. Only the bellows fold. Preserve the red lacquer, gold trim, dark empty hall and faint blue rim light. No other person or new light. Use the reference sheet only for Firmin’s appearance.
+>
+> One continuous five-second shot, horizontal 16:9. No cuts, added gestures, text, logos, speech, music or sound.
+
+La caméra avançait trop : dès 1,7 seconde, une main sortait du cadre. L’agent, après avoir regardé la vidéo, a proposé cette version, plus courte :
+
+**Firmin dans le noir, deuxième essai**
+
+> Locked-off camera. No zoom. Firmin slowly compresses the red accordion bellows in one continuous gentle movement. Keep both hands visible throughout. Preserve his face, glasses, silver hair, orange scarf, clothing and accordion exactly as in the starting image. Piano keys remain on screen left. Keep the same dark lighting. Five seconds, one continuous shot. No speech, music or text.
+
+Les deux mains restent visibles jusqu’au bout. Le soufflet devait se refermer et il s’ouvre un peu, dans les deux essais ; à l’image, cela ne gêne pas. Le mouvement de caméra a été ajouté au montage, en code.
+
+### La voix de Marcel
+
+Eleven v4, langue française, voix « Marcel » de la bibliothèque d’ElevenLabs. Une phrase par fichier, chacune avec son indication. Les deux phrases marquées d’une étoile ont été réenregistrées après écoute : la première était trop chuchotée, la seconde trop sèche. En tout, 687 signes, reprises comprises, plus 192 pour les trois voix d’essai.
+
+| Indication envoyée | En français | Phrase |
+| --- | --- | --- |
+| `[warm storytelling]` | chaleureux, conteur | Le vingt juin deux mille vingt-six, sous la halle… |
+| `[impressed]` | impressionné | Trois cent douze danseurs ! |
+| `[gentle smile]` | un léger sourire | La plus jeune avait quatre ans. * |
+| `[playful]` | taquin | La plus âgée, quatre-vingt-onze. |
+| `[smiling]` | souriant | Elles ont dansé ensemble. |
+| `[suspenseful]` | avec suspense | À vingt-deux heures dix… |
+| `[building excitement]` | l’excitation monte | Onze minutes plus tard, les bénévoles avaient allumé… |
+| `[with wonder]` | émerveillé | Deux cents lampions à la main ! |
+| `[amused]` | amusé | Personne n’était parti. |
+| `[curious]` | curieux | Et vous ? |
+| `[conversational]` | comme dans une conversation | L’entrée, c’est six euros. * |
+| `[cheerfully]` | gai | C’est gratuit avant douze ans. |
+| `[warmly]` | chaleureux | Le Bal des Lampions. |
+| `[inviting]` | engageant | Samedi dix-neuf juin deux mille vingt-sept, vingt heures. |

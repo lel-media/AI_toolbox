@@ -7,7 +7,7 @@ Le fichier JSON décrit le film ; les chemins partent de son dossier :
     {
       "duree": 60,
       "voix": [{"fichier": "phrase-01.wav", "debut": 0.6}],
-      "musique": {"fichier": "../../exemple/musique/titan-extrait.mp3", "depart": 0,
+      "musique": {"fichier": "../../exemple/musique/bal-extrait.mp3", "depart": 0,
                   "niveaux": [[0, 1], [20, 0.7], [47, 1.2]]},
       "raccords": [6, 11.5, {"t": 18, "fort": true}],
       "accents": [7.2, 7.4],
