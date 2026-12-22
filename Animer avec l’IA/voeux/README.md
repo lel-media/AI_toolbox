@@ -87,12 +87,13 @@ Avant de publier ce kit, nous l’avons confié deux fois à un agent neuf, qui 
 | Le film | en anglais, 14 scènes, 80 secondes | en français, 13 scènes, 77 secondes |
 | Le plan | 5 minutes | 6 minutes |
 | Le film fabriqué | 6 minutes | 10 minutes |
+| Trois corrections | 4 minutes | pas demandées |
 | Les images | celles du site, plus une image créée | celles du site seulement |
 | Ce qu’il a repéré seul | un chiffre du site un peu inférieur à celui qu’on lui annonçait | deux pages du site qui ne promettaient pas la même chose |
 
 Deux différences comptent. **Codex crée des images et écoute le film ; Claude Code ne fait ni l’un ni l’autre.** Avec Claude, apportez des photos et écoutez vous-même les noms propres : la voix gratuite en écorche parfois un. Dites alors à l’agent comment il se prononce.
 
-Ces essais ont aussi montré nos propres défauts : un titre trop petit, un autre posé sur la planète, treize blocs éparpillés, des photos verticales mal cadrées. Le moteur a été corrigé.
+Ces essais ont aussi montré nos propres défauts : un titre trop petit, un autre posé sur la planète, treize blocs éparpillés, des images verticales mal cadrées. Le moteur a été corrigé, et les deux films refaits avec la version publiée ici.
 
 ![Le Bal des Lampions, refait avec le kit](images/bal.jpg)
 

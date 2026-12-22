@@ -2,6 +2,8 @@
 
 La personne veut le film de vœux des Électrons Libres, avec sa marque, ses faits et ses images. Le moteur est écrit : vous n’avez pas à coder. Votre travail est celui d’un rédacteur et d’un monteur. Vous choisissez les moments, vous écrivez `film.json`, vous regardez chaque scène et vous corrigez.
 
+**Tout se change dans `film.json`, et tout se fabrique avec `npm run voeux`**, au premier rendu comme à la dixième correction. Ne modifiez ni `mes-voeux/page/`, qui est recalculé à chaque commande, ni le moteur. Ne découpez pas une vidéo déjà rendue. La même phrase, la même musique et la même scène redonnent exactement le même résultat : relancer le film entier ne change que ce que vous avez changé.
+
 Les règles de `../AGENTS.md` valent ici : français simple, aucun mot de passe dans la conversation, aucun service payant sans demande, rien d’inventé, rien de publié. Toutes les commandes se lancent depuis le dossier « Animer avec l’IA ».
 
 ## Le chemin
@@ -115,7 +117,7 @@ Une correction se fait dans `film.json`, jamais dans `mes-voeux/page/` : ce doss
 2. Changez le texte, l’image ou le champ. Photographiez les scènes touchées avec `npm run voeux -- images mes-voeux 4,10` et ouvrez la planche.
 3. Relancez `npm run voeux -- film mes-voeux`. Le moteur refait tout le film à l’identique, sauf ce que vous avez changé. Inutile de découper l’ancienne vidéo, de recoller des passages ou de copier le moteur : le rendu entier va plus vite et ne laisse aucun raccord.
 
-L’ouverture et le tunnel font défiler toutes les images du film. Une image remplacée y change donc aussi : c’est voulu, dites-le à la personne en une phrase.
+L’ouverture et le tunnel font défiler toutes les images du film. Une image remplacée y change donc aussi. Pour garder les anciennes à cet endroit, ou pour en écarter une laide, nommez celles qui passent, à la racine de `film.json` : `"vignettes": ["images/a.jpg", "images/b.jpg", "images/c.jpg"]`.
 
 Le rendu dure de une à dix minutes. Donnez à la commande un délai de vingt minutes, ou lancez-la en arrière-plan et attendez sa fin. Un seul rendu à la fois. Si la commande qui l’a lancé se ferme, le rendu s’arrête avec elle : ce n’est pas une panne du moteur, relancez-le.
 

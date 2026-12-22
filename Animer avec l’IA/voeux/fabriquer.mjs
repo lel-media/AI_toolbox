@@ -94,6 +94,7 @@ function controler(film, dossier) {
   if (!['gratuite', 'elevenlabs', 'fichiers', 'aucune'].includes(film.voix?.moteur)) erreurs.push('voix.moteur : gratuite, elevenlabs, fichiers ou aucune.');
   if (film.voix?.moteur === 'elevenlabs' && !film.voix.voix) erreurs.push('voix.voix : l’identifiant de la voix ElevenLabs (python voix.py --voix).');
   if (film.musique?.fichier) { fichier(film.musique.fichier, 'musique.fichier'); if (!film.musique.credit) erreurs.push('musique.credit : auteur, titre et licence du morceau.'); }
+  if (film.vignettes) { if (!Array.isArray(film.vignettes) || film.vignettes.length < 3) erreurs.push('vignettes : au moins trois images, ou retirez ce champ.'); else for (const nom of film.vignettes) fichier(nom, 'vignettes'); }
   if (scenes.length < 6) erreurs.push('scenes : il en faut au moins six, de l’ouverture au final.');
   if (scenes[0]?.type !== 'ouverture') erreurs.push('scenes : la première est de type « ouverture ».'); if (scenes.at(-1)?.type !== 'final') erreurs.push('scenes : la dernière est de type « final ».');
   scenes.forEach((s, i) => {
@@ -188,7 +189,7 @@ function preparer(film, dossier) {
     for (const cle of ['dit', 'prononce', 'source']) delete scene[cle]; return scene;
   });
   const logo = film.marque.logo ? ranger(film.marque.logo, extname(film.marque.logo).toLowerCase(), copyFileSync) : '';
-  const vignettes = [...new Set(scenes.flatMap(s => s.type === 'final' ? [] : [s.type !== 'ecran' && s.image, s.suite?.image, s.type === 'ecran' && s.image]).filter(Boolean))]; if (vignettes.length < 3 && derniere) vignettes.push(derniere);
+  const vignettes = film.vignettes?.length ? film.vignettes.map(nom => image(nom)) : [...new Set(scenes.flatMap(s => s.type === 'final' ? [] : [s.type !== 'ecran' && s.image, s.suite?.image, s.type === 'ecran' && s.image]).filter(Boolean))]; if (vignettes.length < 3 && derniere) vignettes.push(derniere);
   const images = [...new Set([...vignettes, ...scenes.map(s => s.image)].filter(Boolean))];
   for (const nom of readdirSync(medias)) if (!garde.has(nom)) rmSync(join(medias, nom)); // la page est reconstruite à chaque fois : rien d'original ici
   exiger('esbuild').buildSync({ entryPoints: [join(RACINE, 'node_modules/three/build/three.module.js')], bundle: true, minify: true, globalName: 'THREE', outfile: join(actifs, 'three.min.js'), logLevel: 'error' });

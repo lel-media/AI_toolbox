@@ -255,8 +255,8 @@
   };
   types.planete = (s, t) => {
     const entre = elan(t / 1.53); ciel(t); bande(0, 0, 1920, 1080, voile(nuit, .55)); vol(t, 1 + 24 * (1 - entre), .87); viser(1350 - 24 * t, -.05); poser(565, -21, 0, 1.21, .1, .25); for (const r of [735, 842, 1018, 1313]) anneau(r, 0, TAU, voile(or, .4), 1.7);
-    const o = projeter(0, 0, 0), r = 464 + 480 * (1 - entre) - t * 17; halo(o.x, o.y, r * 1.52, vif, .6); dans(o.x, o.y, .05 * t - .28, 1, () => ctx.drawImage(matieres.astre, -r, -r, 2 * r, 2 * r)); soleil(o.x - r * .76, o.y - r * .64, 90 + 38 * sin(t * 2.01));
-    bande(0, 0, 1270, 1080, ombre(0, 0, 1270, 0, nuit, 1, .64, 0)); bloc(s, t, { place: 780, milieu: s.centre, tailles: [270, 330], precision: 1.3 });
+    const o = projeter(0, 0, 0), r = 464 + 330 * (1 - entre) - t * 17; halo(o.x, o.y, r * 1.52, vif, .6); dans(o.x, o.y, .05 * t - .28, 1, () => ctx.drawImage(matieres.astre, -r, -r, 2 * r, 2 * r)); soleil(o.x - r * .76, o.y - r * .64, 90 + 38 * sin(t * 2.01));
+    bande(0, 0, 1270, 1080, ombre(0, 0, 1270, 0, nuit, 1, .64, 0)); bloc(s, t - .22, { place: 745, milieu: s.centre, tailles: [270, 330], precision: 1.1 }); // le titre attend que l'astre lui laisse la place
   };
   types.tunnel = (s, t) => { // la traversée de toutes les images : le sommet du film
     const v = t * 5 / s.duree; ciel(v, true); vol(v * 1.88, 12 + v * 1.8, .92, -.27 * sin(v * 1.4)); camera.position.set(0, 0, 1020 - v * 1290 - 78 * v * v); camera.rotation.set(0, 0, .16 * sin(v * 1.4)); camera.updateMatrixWorld(); poser(0, 0, 0, 0, 0, 0); const cartes = film.vignettes;
