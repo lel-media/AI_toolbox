@@ -79,3 +79,33 @@ Antoine, Eleven v4, langue française. Sur la rétrospective, deux répliques on
 > [French radio journalist, lively conversational storytelling, crisp, warm and clear, brisk pace, playful smile at Christmas, sincere final wishes] Le vingt-sept mai, on vous présentait Céleste.
 >
 > Et dans notre conte de Noël ? Mathieu apporte au réveillon son bulletin de salaire !
+
+## Les images et les plans du film d’exemple
+
+Pour les [Vélos du Canal](exemple/notes.md), l’agent a écrit ses consignes lui-même et créé dix images avec l’abonnement ChatGPT, à une vingtaine de secondes l’une. Elles se trouvent dans [exemple/images](exemple/images). Aucune n’est une photographie : les lieux et les personnes n’existent pas.
+
+La méthode tient en deux temps. Une première image fixe la lumière :
+
+> 16:9 horizontal full bleed cinematic photograph, French canal bicycle cooperative, deep midnight navy shadows, honey yellow highlights, ivory glints, subtle authentic 35mm film grain, emotional documentary realism. No text letters logos watermarks or borders. Reference establishing shot. Inside a converted timber boathouse bicycle repair workshop at dawn. 28mm lens, low angle. At right an open arch frames a misty canal, towpath and poplars in golden backlight, clear streak of sunlight on wet wooden floor, dust floating. One beautifully authentic vintage city bike in side profile leaning on a workbench at right, cropped hanging spoked wheel high overhead. Left third quiet dark textured timber wall in shadow reserved for later title. No people.
+
+Les suivantes la reçoivent en modèle, avec cette phrase, puis la description du nouveau plan :
+
+> New still from same film. Match reference color science, golden directional light, grain and atmosphere only. New composition: 85mm intimate close up in a dark dusty old barn. Antique weathered brown leather bicycle saddle with rivets in sharp detail right foreground on its seatpost, a hint of curved chrome handlebars further back in creamy soft focus. Rest of bicycle hidden below frame. Golden shaft through slats, dust. Deep navy negative space left. No people.
+
+« Deep navy negative space left » est la partie utile à retenir : elle garde une zone sombre et vide pour le titre.
+
+Trois de ces images ont ensuite été animées par Grok Imagine, cinq secondes chacune. Les vidéos sont dans [exemple/rushes](exemple/rushes). Leurs consignes décrivent un mouvement de caméra, un geste, puis ce qui ne doit pas changer :
+
+**nuit**
+
+> Cinematic tracking shot at night. The camera glides forward behind the cyclist along the towpath, low and steady, slowly catching up. The legs pedal naturally, the coat flutters, both wheels turn, the warm headlight beam sweeps through drifting mist and golden reflections ripple on the canal. Keep the bicycle geometry rigid and correct. One unbroken shot, no cuts, no text, no other person.
+
+**atelier**
+
+> Intimate macro shot, almost still. The hand holding the spoke key makes one slow, tiny quarter turn on the same spoke and stays in contact with it. The other hand keeps holding the rim. The wheel does not move: the rim stays one perfect unbroken circle, every spoke stays straight and attached. A bright golden reflection slowly travels along the metal rim, dust floats in the lamp beam. Very slow camera push-in towards the hands. Realistic hands with five fingers. One unbroken shot, no cuts, no text.
+
+C’est la deuxième tentative. Dans la première, la roue devait tourner : la jante s’est cassée au bout de deux secondes. Demandez un seul petit geste et dites ce qui doit rester immobile.
+
+**aube**
+
+> Majestic aerial shot. The camera flies forward low along the straight canal, then rises as the sun climbs over the horizon and its light floods the mist with gold. The line of cyclists keeps riding steadily towards the light, wheels turning. Strong parallax on the bank and the reeds, deep midnight blue sky becoming warm. One continuous shot, no cuts, no text, no new objects.

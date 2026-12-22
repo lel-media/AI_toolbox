@@ -10,3 +10,5 @@ controles/
 .env*
 .DS_Store
 outils/
+!exemple/**/*.mp4
+!exemple/**/*.mp3
